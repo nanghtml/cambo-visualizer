@@ -5,7 +5,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#090909">
-<title>CAMBO VISUALIZER V3</title>
+<title>CAMBO VISUALIZER V4</title>
+
 <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
 
 <style>
@@ -16,132 +17,265 @@
   --panel:#151515;
   --line:#303030;
 }
-*{box-sizing:border-box}
-body{
-  margin:0;background:var(--bg);color:#fff;
+* {box-sizing:border-box}
+body {
+  margin:0;
+  background:var(--bg);
+  color:white;
   font-family:Arial,sans-serif;
 }
-header{
-  padding:17px;border-bottom:1px solid var(--line);
-  display:flex;justify-content:space-between;align-items:center;
+header {
+  padding:17px;
+  border-bottom:1px solid var(--line);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
 }
-.logo{font-size:20px;font-weight:900;color:var(--gold);letter-spacing:2px}
-.small{font-size:12px;color:#999}
-main{max-width:1150px;margin:auto;padding:14px}
-.panel{
-  background:var(--panel);border:1px solid var(--line);
-  border-radius:13px;padding:15px;margin-bottom:14px;
+.logo {
+  font-size:20px;
+  font-weight:900;
+  color:var(--gold);
+  letter-spacing:2px;
 }
-h3{font-size:15px;color:var(--gold2);margin:0 0 14px}
-label{display:block;font-size:12px;color:#aaa;margin-bottom:10px}
-input,select{
-  width:100%;padding:10px;background:#080808;
-  color:white;border:1px solid #444;border-radius:7px;
-  margin-top:5px;
+.small {font-size:12px;color:#999}
+main {max-width:1100px;margin:auto;padding:14px}
+.panel {
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:13px;
+  padding:15px;
+  margin-bottom:14px;
 }
-input[type=range]{padding:0;accent-color:var(--gold)}
-button{
-  padding:11px 14px;border-radius:8px;
-  background:#211c10;color:var(--gold2);
-  border:1px solid #75602d;font-weight:bold;cursor:pointer;
+h3 {
+  font-size:15px;
+  color:var(--gold2);
+  margin:0 0 14px;
 }
-button.primary{background:var(--gold);color:#111}
-.row{display:flex;gap:9px;flex-wrap:wrap}
-.row button{flex:1}
-canvas{
-  width:100%;aspect-ratio:16/9;background:#000;
-  border-radius:10px;display:block;touch-action:none;
+label {
+  display:block;
+  font-size:12px;
+  color:#aaa;
+  margin-bottom:12px;
 }
-video{
-  width:100%;max-height:420px;background:#000;
-  border-radius:10px;display:none;
+input,select {
+  width:100%;
+  padding:11px;
+  background:#080808;
+  color:white;
+  border:1px solid #444;
+  border-radius:7px;
+  margin-top:6px;
 }
-audio{width:100%;margin-top:10px}
-.layout{
-  display:grid;grid-template-columns:1fr 1fr;gap:14px;
+input[type=file] {
+  display:block;
+  width:100%;
+  min-height:48px;
+  padding:10px;
+  font-size:13px;
+  color:white;
+  cursor:pointer;
+  background:#080808;
+  border:1px solid #75602d;
 }
-#layers{display:grid;gap:7px;max-height:320px;overflow:auto}
-.layer{
-  width:100%;text-align:left;background:#101010;border-color:#333;
+input[type=range] {
+  padding:0;
+  accent-color:var(--gold);
 }
-.layer.active{border-color:var(--gold)}
-#properties{display:grid;gap:7px;max-height:420px;overflow:auto}
-#properties input{margin:0}
-.prop{display:grid;grid-template-columns:1fr 1.5fr;gap:10px;align-items:center}
-#status{font-size:12px;color:var(--gold2);margin-top:10px}
-#mediaName{overflow-wrap:anywhere}
-@media(max-width:700px){.layout{grid-template-columns:1fr}}
+button {
+  padding:12px 14px;
+  border-radius:8px;
+  background:#211c10;
+  color:var(--gold2);
+  border:1px solid #75602d;
+  font-weight:bold;
+  cursor:pointer;
+  touch-action:manipulation;
+}
+button.primary {
+  background:var(--gold);
+  color:#111;
+}
+button:active {opacity:.7}
+.row {
+  display:flex;
+  gap:9px;
+  flex-wrap:wrap;
+}
+.row button {flex:1}
+canvas {
+  width:100%;
+  aspect-ratio:16/9;
+  background:#000;
+  border-radius:10px;
+  display:block;
+  touch-action:none;
+}
+video {
+  width:100%;
+  max-height:420px;
+  background:#000;
+  border-radius:10px;
+}
+audio {
+  width:100%;
+  margin-top:10px;
+}
+.layout {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:14px;
+}
+#layers {
+  display:grid;
+  gap:7px;
+  max-height:300px;
+  overflow:auto;
+}
+.layer {
+  width:100%;
+  text-align:left;
+  background:#101010;
+  border-color:#333;
+}
+.layer.active {border-color:var(--gold)}
+#properties {
+  display:grid;
+  gap:9px;
+  max-height:400px;
+  overflow:auto;
+}
+.prop {
+  display:grid;
+  grid-template-columns:1fr 1.5fr;
+  gap:10px;
+  align-items:center;
+}
+.prop input {margin:0}
+#status {
+  font-size:12px;
+  color:var(--gold2);
+  margin-top:12px;
+  overflow-wrap:anywhere;
+}
+.media-info {
+  background:#0b0b0b;
+  padding:12px;
+  border-radius:8px;
+  margin:10px 0;
+  overflow-wrap:anywhere;
+}
+hr {
+  border:0;
+  border-top:1px solid #333;
+  margin:15px 0;
+}
+@media(max-width:700px) {
+  .layout {grid-template-columns:1fr}
+}
 </style>
 </head>
 
 <body>
 
 <header>
-<div>
-  <div class="logo">CAMBO VISUALIZER</div>
-  <div class="small">PRO MEDIA VISUALIZER V3</div>
-</div>
-<div class="small">V3.0.0</div>
+  <div>
+    <div class="logo">CAMBO VISUALIZER</div>
+    <div class="small">PRO MEDIA VISUALIZER V4</div>
+  </div>
+  <div class="small">V4.0.0</div>
 </header>
 
 <main>
 
+<!-- PROJECT -->
 <section class="panel">
-<h3>01 — IMPORT PROJECT</h3>
+<h3>01 — PROJECT IMPORT</h3>
 
-<label>Import Avee Project (.viz / .zip)
-<input id="projectFile" type="file" accept=".viz,.zip,application/zip">
+<label>
+Import Avee Project (.viz / .zip)
+<input
+  type="file"
+  id="projectFile"
+  accept=".viz,.zip,application/zip"
+>
 </label>
 
 <div class="row">
-<button class="primary" onclick="loadProject()">IMPORT PROJECT</button>
-<button onclick="exportProject()">EXPORT PROJECT</button>
+<button class="primary" id="importProject">IMPORT PROJECT</button>
+<button id="exportProject">EXPORT PROJECT</button>
 </div>
 
-<div id="status">Ready to start</div>
+<div id="status">Ready</div>
 </section>
 
+<!-- MEDIA -->
 <section class="panel">
 <h3>02 — MEDIA LIBRARY</h3>
 
-<label>Upload Music / Video
-<input id="mediaFile" type="file"
-accept=".mp3,.wav,.ogg,.m4a,.aac,.flac,.mp4,.mov,.webm,audio/*,video/*">
+<label>
+UPLOAD AUDIO — MP3 / WAV / M4A
+<input
+  type="file"
+  id="audioFile"
+  accept="audio/*,.mp3,.wav,.m4a,.aac,.ogg,.flac"
+>
 </label>
 
-<div class="row">
-<button class="primary" onclick="selectMedia()">ADD MEDIA</button>
-<button onclick="removeMedia()">REMOVE MEDIA</button>
+<label>
+UPLOAD VIDEO — MP4 / MOV / WEBM
+<input
+  type="file"
+  id="videoFile"
+  accept="video/*,.mp4,.mov,.webm,.m4v"
+>
+</label>
+
+<div class="media-info">
+  <div class="small">SELECTED MEDIA</div>
+  <div id="mediaName">No file selected</div>
+  <div id="mediaSize" class="small"></div>
 </div>
 
-<p class="small" id="mediaName">No media selected</p>
+<div class="row">
+<button class="primary" id="playBtn">PLAY</button>
+<button id="pauseBtn">PAUSE</button>
+<button id="stopBtn">STOP</button>
+<button id="removeBtn">REMOVE</button>
+</div>
 
 <div id="audioArea">
-<audio id="audio" controls></audio>
+<audio id="audio" controls preload="metadata"></audio>
 </div>
 
-<video id="video" controls playsinline preload="metadata"></video>
+<video
+  id="video"
+  controls
+  playsinline
+  webkit-playsinline
+  preload="metadata"
+  style="display:none">
+</video>
 
-<div class="row" style="margin-top:10px">
-<button onclick="playMedia()">PLAY</button>
-<button onclick="pauseMedia()">PAUSE</button>
-<button onclick="stopMedia()">STOP</button>
+<div class="small" id="mediaStatus" style="margin-top:10px">
+Waiting for media
 </div>
 </section>
 
+<!-- PREVIEW -->
 <section class="panel">
-<h3>03 — VISUALIZER PREVIEW</h3>
+<h3>03 — LIVE VISUALIZER PREVIEW</h3>
 
 <canvas id="screen" width="1280" height="720"></canvas>
 
 <div class="row" style="margin-top:12px">
-<button onclick="draw()">REFRESH</button>
-<button onclick="downloadPreview()">SAVE PREVIEW PNG</button>
+<button id="refreshBtn">REFRESH</button>
+<button id="savePreview">SAVE PNG</button>
 </div>
 </section>
 
 <div class="layout">
 
+<!-- LAYERS -->
 <section class="panel">
 <h3>04 — SCENE LAYERS</h3>
 <div id="sceneInfo" class="small">No project loaded</div>
@@ -149,61 +283,73 @@ accept=".mp3,.wav,.ogg,.m4a,.aac,.flac,.mp4,.mov,.webm,audio/*,video/*">
 <div id="layers"></div>
 </section>
 
+<!-- LOGO -->
 <section class="panel">
 <h3>05 — LOGO EDITOR</h3>
 
-<label>Upload Logo
+<label>
+Upload Logo
 <input type="file" id="logoFile" accept="image/*">
 </label>
 
-<label>Position X
+<label>
+Position X
 <input type="range" id="posX" min="0" max="1280" value="640">
 </label>
 
-<label>Position Y
+<label>
+Position Y
 <input type="range" id="posY" min="0" max="720" value="360">
 </label>
 
-<label>Size
-<input type="range" id="logoSize" min="30" max="600" value="220">
+<label>
+Logo Size
+<input type="range" id="logoSize" min="20" max="600" value="220">
 </label>
 
-<label>Rotation
+<label>
+Rotation
 <input type="range" id="rotation" min="-180" max="180" value="0">
 </label>
 
-<label>Opacity
+<label>
+Opacity
 <input type="range" id="opacity" min="0" max="100" value="100">
 </label>
 </section>
 </div>
 
+<!-- VISUALIZER SETTINGS -->
 <section class="panel">
 <h3>06 — VISUALIZER SETTINGS</h3>
 
-<label>Style
+<label>
+Visualizer Style
 <select id="visualStyle">
 <option value="circle">Circular Spectrum</option>
 <option value="bars">Audio Bars</option>
-<option value="wave">Waveform</option>
 <option value="mirror">Mirror Bars</option>
+<option value="wave">Waveform</option>
 </select>
 </label>
 
-<label>Color
+<label>
+Visualizer Color
 <input type="color" id="visualColor" value="#d8b45a">
 </label>
 
-<label>Intensity
+<label>
+Intensity
 <input type="range" id="intensity" min="10" max="400" value="180">
 </label>
 
-<label>Background Color
+<label>
+Background Color
 <input type="color" id="bgColor" value="#090909">
 </label>
-
 </section>
 
+<!-- PROPERTIES -->
 <section class="panel">
 <h3>07 — SCENE PROPERTIES</h3>
 <div id="properties" class="small">
@@ -214,243 +360,190 @@ Select an element to inspect its properties.
 </main>
 
 <script>
+"use strict";
+
+// ==================================
+// CAMBO VISUALIZER V4
+// ==================================
+
 const $ = id => document.getElementById(id);
 
 const canvas = $("screen");
 const ctx = canvas.getContext("2d");
+
 const audio = $("audio");
 const video = $("video");
 
-let projectZip=null;
-let scene=null;
-let scenePath=null;
-let selectedElement=null;
+let projectZip = null;
+let scene = null;
+let scenePath = null;
+let selectedElement = null;
 
-let audioContext=null;
-let analyser=null;
-let source=null;
-let frequencyData=null;
-let timeData=null;
+let mediaURL = null;
+let logoURL = null;
+let logo = null;
 
-let logo=null;
-let mediaURL=null;
-let logoURL=null;
-let animation=0;
-let dragging=false;
+let audioContext = null;
+let analyser = null;
+let source = null;
+let frequencyData = null;
+let timeData = null;
 
-const settings={
-  x:640,y:360,size:220,rotation:0,opacity:1,
-  style:"circle",color:"#d8b45a",
-  intensity:180,bg:"#090909"
+let animation = null;
+let dragging = false;
+
+let mediaType = null;
+
+const settings = {
+  x:640,
+  y:360,
+  size:220,
+  rotation:0,
+  opacity:1,
+  style:"circle",
+  color:"#d8b45a",
+  intensity:180,
+  bg:"#090909"
 };
 
-// PROJECT IMPORT
+// ==================================
+// STATUS
+// ==================================
 
-async function loadProject(){
-  const file=$("projectFile").files[0];
+function status(message) {
+  $("status").textContent = message;
+}
 
-  if(!file){
-    status("Please select a project file");
+function mediaStatus(message) {
+  $("mediaStatus").textContent = message;
+}
+
+// ==================================
+// FILE INPUT - AUDIO
+// ==================================
+
+$("audioFile").addEventListener("change", function(event) {
+  const file = event.target.files &&
+               event.target.files[0];
+
+  if (!file) return;
+
+  if (!file.type.startsWith("audio/") &&
+      !/\.(mp3|wav|m4a|aac|ogg|flac)$/i.test(file.name)) {
+    mediaStatus("Please select an audio file.");
     return;
   }
 
-  try{
-    projectZip=await JSZip.loadAsync(file);
-
-    const files=Object.keys(projectZip.files);
-
-    scenePath=files.find(
-      f=>f.toLowerCase().endsWith("scene.json")
-    ) || files.find(
-      f=>f.toLowerCase().endsWith(".json")
-    );
-
-    if(!scenePath)throw Error("Scene JSON not found");
-
-    scene=JSON.parse(
-      await projectZip.file(scenePath).async("text")
-    );
-
-    selectedElement=null;
-
-    renderLayers();
-
-    $("sceneInfo").textContent=
-      `${scene.compositions?.length||0} compositions | `+
-      `${getElements().length} elements`;
-
-    status("Project imported successfully");
-
-  }catch(error){
-    status("Import failed: "+error.message);
-  }
-}
-
-function getElements(){
-  if(!scene)return [];
-
-  return (scene.compositions||[]).flatMap(
-    (composition,ci)=>
-      (composition.elements||[]).map(
-        (element,ei)=>({element,ci,ei})
-      )
-  );
-}
-
-function renderLayers(){
-  const root=$("layers");
-  root.innerHTML="";
-
-  getElements().forEach(({element,ci,ei})=>{
-    const button=document.createElement("button");
-
-    button.className="layer";
-    button.textContent=
-      (element._name||element.objType||"Element");
-
-    button.onclick=()=>{
-      selectedElement={ci,ei};
-      renderLayers();
-      renderProperties();
-    };
-
-    root.appendChild(button);
-  });
-}
-
-function renderProperties(){
-  const root=$("properties");
-  root.innerHTML="";
-
-  if(!selectedElement)return;
-
-  const element=
-    scene.compositions[selectedElement.ci]
-    .elements[selectedElement.ei];
-
-  Object.entries(element).forEach(([key,value])=>{
-
-    if(!value||typeof value!=="object"||
-       !Object.prototype.hasOwnProperty.call(value,"v"))return;
-
-    const wrap=document.createElement("div");
-    wrap.className="prop";
-
-    const name=document.createElement("span");
-    name.textContent=key;
-
-    let input=document.createElement("input");
-    const original=value.v;
-
-    if(typeof original==="boolean"){
-      input.type="checkbox";
-      input.checked=original;
-      input.onchange=()=>value.v=input.checked;
-    }else if(typeof original==="number"){
-      input.type="number";
-      input.value=original;
-      input.onchange=()=>{
-        const n=Number(input.value);
-        if(Number.isFinite(n))value.v=n;
-      };
-    }else if(typeof original==="string"){
-      input.type="text";
-      input.value=original;
-      input.onchange=()=>value.v=input.value;
-    }else{
-      input.type="text";
-      input.value=JSON.stringify(original);
-      input.onchange=()=>{
-        try{value.v=JSON.parse(input.value)}catch{}
-      };
-    }
-
-    wrap.append(name,input);
-    root.appendChild(wrap);
-  });
-}
-
-async function exportProject(){
-  if(!projectZip||!scene){
-    status("No project loaded");
-    return;
-  }
-
-  projectZip.file(scenePath,JSON.stringify(scene,null,2));
-
-  const blob=await projectZip.generateAsync({
-    type:"blob",
-    compression:"DEFLATE"
-  });
-
-  download(blob,"CAMBO-VISUALIZER-PROJECT.zip");
-  status("Project exported");
-}
-
-// MEDIA LIBRARY
-
-function selectMedia(){
-  $("mediaFile").click();
-}
-
-$("mediaFile").addEventListener("change",()=>{
-  const file=$("mediaFile").files[0];
-  if(!file)return;
-
-  removeCurrentMedia();
-
-  mediaURL=URL.createObjectURL(file);
-
-  const isVideo=
-    file.type.startsWith("video/")||
-    /\.(mp4|mov|webm)$/i.test(file.name);
-
-  if(isVideo){
-    audio.pause();
-    audio.removeAttribute("src");
-    $("audioArea").style.display="none";
-
-    video.style.display="block";
-    video.src=mediaURL;
-    video.load();
-
-    video.onerror=()=>{
-      status("Video codec not supported by this browser");
-    };
-
-    video.onloadedmetadata=()=>{
-      status("Video ready: "+file.name);
-    };
-
-  }else{
-    video.pause();
-    video.removeAttribute("src");
-    video.style.display="none";
-
-    $("audioArea").style.display="block";
-    audio.src=mediaURL;
-    audio.load();
-
-    setupAudio();
-
-    audio.onerror=()=>{
-      status("Audio format not supported");
-    };
-
-    audio.onloadedmetadata=()=>{
-      status("Audio ready: "+file.name);
-    };
-  }
-
-  $("mediaName").textContent=
-    file.name+" ("+(file.size/1024/1024).toFixed(2)+" MB)";
-
-  draw();
+  loadAudioFile(file);
 });
 
-function removeCurrentMedia(){
-  audio.pause();
-  video.pause();
+// ==================================
+// FILE INPUT - VIDEO
+// ==================================
+
+$("videoFile").addEventListener("change", function(event) {
+  const file = event.target.files &&
+               event.target.files[0];
+
+  if (!file) return;
+
+  if (!file.type.startsWith("video/") &&
+      !/\.(mp4|mov|webm|m4v)$/i.test(file.name)) {
+    mediaStatus("Please select a video file.");
+    return;
+  }
+
+  loadVideoFile(file);
+});
+
+// ==================================
+// LOAD AUDIO
+// ==================================
+
+function loadAudioFile(file) {
+
+  clearCurrentMedia();
+
+  mediaType = "audio";
+
+  mediaURL = URL.createObjectURL(file);
+
+  audio.src = mediaURL;
+  audio.style.display = "block";
+  audio.load();
+
+  video.style.display = "none";
+
+  $("audioArea").style.display = "block";
+
+  $("mediaName").textContent = file.name;
+  $("mediaSize").textContent =
+    (file.size / 1024 / 1024).toFixed(2) + " MB";
+
+  mediaStatus("Audio selected. Press PLAY to start.");
+
+  setupAudioAnalyzer();
+
+  audio.onloadedmetadata = () => {
+    mediaStatus("Audio ready: " + formatTime(audio.duration));
+  };
+
+  audio.onerror = () => {
+    mediaStatus("Cannot decode this audio format.");
+  };
+
+  draw();
+}
+
+// ==================================
+// LOAD VIDEO
+// ==================================
+
+function loadVideoFile(file) {
+
+  clearCurrentMedia();
+
+  mediaType = "video";
+
+  mediaURL = URL.createObjectURL(file);
+
+  video.src = mediaURL;
+  video.style.display = "block";
+  video.load();
+
+  $("audioArea").style.display = "none";
+
+  $("mediaName").textContent = file.name;
+  $("mediaSize").textContent =
+    (file.size / 1024 / 1024).toFixed(2) + " MB";
+
+  mediaStatus("Video selected. Press PLAY to start.");
+
+  video.onloadedmetadata = () => {
+    mediaStatus(
+      "Video ready: " +
+      video.videoWidth + " × " +
+      video.videoHeight + " | " +
+      formatTime(video.duration)
+    );
+  };
+
+  video.onerror = () => {
+    mediaStatus(
+      "Video format or codec is not supported by this browser."
+    );
+  };
+
+  draw();
+}
+
+// ==================================
+// REMOVE MEDIA
+// ==================================
+
+function clearCurrentMedia() {
+
+  pauseMedia();
 
   audio.removeAttribute("src");
   video.removeAttribute("src");
@@ -458,141 +551,235 @@ function removeCurrentMedia(){
   audio.load();
   video.load();
 
-  if(mediaURL){
+  if (mediaURL) {
     URL.revokeObjectURL(mediaURL);
-    mediaURL=null;
+    mediaURL = null;
   }
+
+  $("audioFile").value = "";
+  $("videoFile").value = "";
+
+  audio.style.display = "block";
+  video.style.display = "none";
+
+  $("audioArea").style.display = "block";
+
+  mediaType = null;
 }
 
-function removeMedia(){
-  removeCurrentMedia();
-  $("mediaName").textContent="No media selected";
-  $("mediaFile").value="";
-  $("audioArea").style.display="block";
-  video.style.display="none";
+$("removeBtn").addEventListener("click", () => {
+
+  clearCurrentMedia();
+
+  $("mediaName").textContent = "No file selected";
+  $("mediaSize").textContent = "";
+
+  mediaStatus("Media removed.");
+
   draw();
-}
+});
 
-function setupAudio(){
-  try{
-    if(!audioContext){
-      audioContext=new(
-        window.AudioContext||window.webkitAudioContext
+// ==================================
+// AUDIO ANALYZER
+// ==================================
+
+function setupAudioAnalyzer() {
+
+  try {
+
+    if (!audioContext) {
+      audioContext = new (
+        window.AudioContext ||
+        window.webkitAudioContext
       )();
     }
 
-    if(source){
-      source.disconnect();
+    if (!source) {
+
+      source = audioContext.createMediaElementSource(audio);
+
+      analyser = audioContext.createAnalyser();
+
+      analyser.fftSize = 2048;
+
+      analyser.smoothingTimeConstant = 0.82;
+
+      source.connect(analyser);
+      analyser.connect(audioContext.destination);
+
+      frequencyData = new Uint8Array(
+        analyser.frequencyBinCount
+      );
+
+      timeData = new Uint8Array(
+        analyser.fftSize
+      );
     }
 
-    source=audioContext.createMediaElementSource(audio);
-
-    analyser=audioContext.createAnalyser();
-    analyser.fftSize=2048;
-    analyser.smoothingTimeConstant=.82;
-
-    source.connect(analyser);
-    analyser.connect(audioContext.destination);
-
-    frequencyData=new Uint8Array(analyser.frequencyBinCount);
-    timeData=new Uint8Array(analyser.fftSize);
-
-  }catch(error){
+  } catch (error) {
     console.error(error);
-    status("Audio analyser initialization failed");
+    mediaStatus("Audio analyzer initialization failed.");
   }
 }
 
-async function playMedia(){
-  try{
-    if(video.style.display==="block"){
-      await video.play();
-    }else if(audio.src){
-      if(audioContext?.state==="suspended"){
+// ==================================
+// PLAY / PAUSE / STOP
+// ==================================
+
+$("playBtn").addEventListener("click", async () => {
+
+  try {
+
+    if (mediaType === "audio") {
+
+      if (audioContext &&
+          audioContext.state === "suspended") {
         await audioContext.resume();
       }
+
       await audio.play();
-    }else{
-      status("Upload media first");
+
+    } else if (mediaType === "video") {
+
+      await video.play();
+
+    } else {
+
+      mediaStatus("Please select a media file first.");
       return;
     }
 
     animate();
-  }catch(error){
-    status("Cannot play media: "+error.message);
+
+  } catch (error) {
+
+    mediaStatus("Playback error: " + error.message);
+
   }
-}
-
-function pauseMedia(){
-  audio.pause();
-  video.pause();
-  cancelAnimationFrame(animation);
-  draw();
-}
-
-function stopMedia(){
-  pauseMedia();
-  audio.currentTime=0;
-  video.currentTime=0;
-}
-
-// LOGO
-
-$("logoFile").addEventListener("change",event=>{
-  const file=event.target.files[0];
-  if(!file)return;
-
-  if(logoURL)URL.revokeObjectURL(logoURL);
-
-  logoURL=URL.createObjectURL(file);
-  logo=new Image();
-
-  logo.onload=draw;
-  logo.src=logoURL;
 });
 
-// EDITOR CONTROLS
+function pauseMedia() {
+  audio.pause();
+  video.pause();
 
-[
+  cancelAnimationFrame(animation);
+}
+
+$("pauseBtn").addEventListener("click", () => {
+  pauseMedia();
+  draw();
+});
+
+$("stopBtn").addEventListener("click", () => {
+
+  pauseMedia();
+
+  audio.currentTime = 0;
+  video.currentTime = 0;
+
+  draw();
+});
+
+// ==================================
+// LOGO UPLOAD
+// ==================================
+
+$("logoFile").addEventListener("change", event => {
+
+  const file = event.target.files &&
+               event.target.files[0];
+
+  if (!file) return;
+
+  if (!file.type.startsWith("image/")) {
+    status("Please select an image.");
+    return;
+  }
+
+  if (logoURL) {
+    URL.revokeObjectURL(logoURL);
+  }
+
+  logoURL = URL.createObjectURL(file);
+
+  const newLogo = new Image();
+
+  newLogo.onload = () => {
+    logo = newLogo;
+    draw();
+    status("Logo loaded successfully.");
+  };
+
+  newLogo.onerror = () => {
+    status("Cannot load this image.");
+  };
+
+  newLogo.src = logoURL;
+
+});
+
+// ==================================
+// EDITOR SETTINGS
+// ==================================
+
+const controls = [
   ["posX","x",Number],
   ["posY","y",Number],
   ["logoSize","size",Number],
   ["rotation","rotation",Number],
-  ["opacity","opacity",v=>Number(v)/100],
+  ["opacity","opacity",v => Number(v)/100],
   ["visualStyle","style",String],
   ["visualColor","color",String],
   ["intensity","intensity",Number],
   ["bgColor","bg",String]
-].forEach(([id,key,convert])=>{
-  $(id).addEventListener("input",event=>{
-    settings[key]=convert(event.target.value);
+];
+
+controls.forEach(([id,key,convert]) => {
+
+  $(id).addEventListener("input", event => {
+
+    settings[key] = convert(event.target.value);
+
     draw();
+
   });
+
 });
 
-// VISUALIZER
+// ==================================
+// DRAW VISUALIZER
+// ==================================
 
-function draw(){
-  const w=canvas.width;
-  const h=canvas.height;
+function draw() {
+
+  const w = canvas.width;
+  const h = canvas.height;
 
   ctx.clearRect(0,0,w,h);
-  ctx.fillStyle=settings.bg;
+
+  ctx.fillStyle = settings.bg;
   ctx.fillRect(0,0,w,h);
 
-  if(analyser&&frequencyData){
+  if (analyser && mediaType === "audio") {
+
     analyser.getByteFrequencyData(frequencyData);
     analyser.getByteTimeDomainData(timeData);
+
   }
 
   drawSpectrum();
 
-  if(logo){
+  // LOGO
+
+  if (logo) {
+
     ctx.save();
 
     ctx.translate(settings.x,settings.y);
-    ctx.rotate(settings.rotation*Math.PI/180);
-    ctx.globalAlpha=settings.opacity;
+
+    ctx.rotate(settings.rotation * Math.PI / 180);
+
+    ctx.globalAlpha = settings.opacity;
 
     ctx.drawImage(
       logo,
@@ -603,33 +790,51 @@ function draw(){
     );
 
     ctx.restore();
+
   }
 
-  ctx.fillStyle="#f5d995";
-  ctx.textAlign="center";
-  ctx.font="bold 30px Arial";
+  ctx.fillStyle = "#f5d995";
+  ctx.textAlign = "center";
+  ctx.font = "bold 30px Arial";
 
-  ctx.fillText("CAMBO VISUALIZER",w/2,h-35);
+  ctx.fillText(
+    "CAMBO VISUALIZER",
+    w/2,
+    h-35
+  );
+
 }
 
-function drawSpectrum(){
-  const w=canvas.width;
-  const h=canvas.height;
-  const cx=w/2;
-  const cy=h/2;
+// ==================================
+// SPECTRUM
+// ==================================
 
-  const data=frequencyData;
-  const count=100;
-  const color=settings.color;
+function drawSpectrum() {
 
-  if(settings.style==="circle"){
-    for(let i=0;i<count;i++){
-      const value=data?
-        data[Math.floor(i*data.length/count)]/255:0;
+  const w = canvas.width;
+  const h = canvas.height;
 
-      const angle=i/count*Math.PI*2;
-      const inner=145;
-      const outer=inner+10+value*settings.intensity;
+  const cx = w/2;
+  const cy = h/2;
+
+  const data = frequencyData;
+
+  const count = 100;
+  const color = settings.color;
+
+  if (settings.style === "circle") {
+
+    for (let i=0;i<count;i++) {
+
+      const value = data
+        ? data[Math.floor(i*data.length/count)]/255
+        : 0;
+
+      const angle = i/count*Math.PI*2;
+
+      const inner = 145;
+      const outer = inner + 10 +
+                    value*settings.intensity;
 
       ctx.beginPath();
 
@@ -643,160 +848,464 @@ function drawSpectrum(){
         cy+Math.sin(angle)*outer
       );
 
-      ctx.strokeStyle=color;
-      ctx.lineWidth=5;
-      ctx.lineCap="round";
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 5;
+      ctx.lineCap = "round";
+
       ctx.stroke();
+
     }
+
   }
 
-  if(settings.style==="bars"||
-     settings.style==="mirror"){
-    const barWidth=w/count;
+  if (settings.style === "bars" ||
+      settings.style === "mirror") {
 
-    for(let i=0;i<count;i++){
-      const value=data?
-        data[Math.floor(i*data.length/count)]/255:0;
+    const barWidth = w/count;
 
-      const height=8+value*settings.intensity;
+    for (let i=0;i<count;i++) {
 
-      ctx.fillStyle=color;
+      const value = data
+        ? data[Math.floor(i*data.length/count)]/255
+        : 0;
 
-      if(settings.style==="bars"){
+      const height = 8 +
+                     value*settings.intensity;
+
+      ctx.fillStyle = color;
+
+      if (settings.style === "bars") {
+
         ctx.fillRect(
           i*barWidth,
           cy-height/2,
           barWidth*.65,
           height
         );
-      }else{
+
+      } else {
+
         ctx.fillRect(
           i*barWidth,
           cy-height,
           barWidth*.65,
           height*2
         );
+
       }
+
     }
+
   }
 
-  if(settings.style==="wave"){
+  if (settings.style === "wave") {
+
     ctx.beginPath();
 
-    for(let i=0;i<w;i++){
-      const index=data?
-        Math.floor(i/w*data.length):0;
+    for (let i=0;i<w;i++) {
 
-      const value=data?data[index]/255:.5;
-      const y=cy+(value-.5)*settings.intensity*2;
+      const index = data
+        ? Math.floor(i/w*data.length)
+        : 0;
 
-      if(i===0)ctx.moveTo(i,y);
-      else ctx.lineTo(i,y);
+      const value = data
+        ? data[index]/255
+        : .5;
+
+      const y = cy +
+        (value-.5)*settings.intensity*2;
+
+      if (i===0) {
+        ctx.moveTo(i,y);
+      } else {
+        ctx.lineTo(i,y);
+      }
+
     }
 
-    ctx.strokeStyle=color;
-    ctx.lineWidth=4;
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 4;
     ctx.stroke();
+
   }
+
 }
 
-function animate(){
+// ==================================
+// ANIMATION
+// ==================================
+
+function animate() {
+
   cancelAnimationFrame(animation);
 
-  function frame(){
+  function frame() {
+
     draw();
 
-    const playing=
-      !audio.paused||!video.paused;
+    const playing =
+      mediaType === "audio"
+        ? !audio.paused
+        : mediaType === "video"
+          ? !video.paused
+          : false;
 
-    if(playing){
-      animation=requestAnimationFrame(frame);
+    if (playing) {
+      animation = requestAnimationFrame(frame);
     }
+
   }
 
   frame();
+
 }
-
-// DRAG LOGO
-
-canvas.addEventListener("pointerdown",event=>{
-  if(!logo)return;
-
-  const rect=canvas.getBoundingClientRect();
-
-  const x=(event.clientX-rect.left)/rect.width*canvas.width;
-  const y=(event.clientY-rect.top)/rect.height*canvas.height;
-
-  if(Math.hypot(x-settings.x,y-settings.y)<settings.size/2+20){
-    dragging=true;
-    canvas.setPointerCapture(event.pointerId);
-  }
-});
-
-canvas.addEventListener("pointermove",event=>{
-  if(!dragging)return;
-
-  const rect=canvas.getBoundingClientRect();
-
-  settings.x=
-    (event.clientX-rect.left)/rect.width*canvas.width;
-
-  settings.y=
-    (event.clientY-rect.top)/rect.height*canvas.height;
-
-  $("posX").value=settings.x;
-  $("posY").value=settings.y;
-
-  draw();
-});
-
-canvas.addEventListener("pointerup",()=>{
-  dragging=false;
-});
-
-canvas.addEventListener("pointercancel",()=>{
-  dragging=false;
-});
-
-// EXPORT PNG
-
-function downloadPreview(){
-  canvas.toBlob(blob=>{
-    if(blob)download(blob,"CAMBO-VISUALIZER-PREVIEW.png");
-  },"image/png");
-}
-
-function download(blob,name){
-  const url=URL.createObjectURL(blob);
-  const a=document.createElement("a");
-
-  a.href=url;
-  a.download=name;
-  a.click();
-
-  setTimeout(()=>URL.revokeObjectURL(url),2000);
-}
-
-function status(message){
-  $("status").textContent=message;
-}
-
-// VIDEO / AUDIO EVENTS
 
 audio.addEventListener("play",animate);
 video.addEventListener("play",animate);
 
-audio.addEventListener("ended",()=>{
+audio.addEventListener("ended",() => {
   cancelAnimationFrame(animation);
   draw();
 });
 
-video.addEventListener("ended",()=>{
+video.addEventListener("ended",() => {
   cancelAnimationFrame(animation);
   draw();
 });
+
+// ==================================
+// DRAG LOGO
+// ==================================
+
+canvas.addEventListener("pointerdown", event => {
+
+  if (!logo) return;
+
+  const rect = canvas.getBoundingClientRect();
+
+  const x =
+    (event.clientX-rect.left)/rect.width*canvas.width;
+
+  const y =
+    (event.clientY-rect.top)/rect.height*canvas.height;
+
+  if (
+    Math.hypot(
+      x-settings.x,
+      y-settings.y
+    ) < settings.size/2+20
+  ) {
+
+    dragging = true;
+
+    canvas.setPointerCapture(event.pointerId);
+
+  }
+
+});
+
+canvas.addEventListener("pointermove", event => {
+
+  if (!dragging) return;
+
+  const rect = canvas.getBoundingClientRect();
+
+  settings.x =
+    (event.clientX-rect.left)/rect.width*canvas.width;
+
+  settings.y =
+    (event.clientY-rect.top)/rect.height*canvas.height;
+
+  $("posX").value = settings.x;
+  $("posY").value = settings.y;
+
+  draw();
+
+});
+
+canvas.addEventListener("pointerup", () => {
+  dragging = false;
+});
+
+canvas.addEventListener("pointercancel", () => {
+  dragging = false;
+});
+
+// ==================================
+// PROJECT IMPORT
+// ==================================
+
+$("importProject").addEventListener("click", async () => {
+
+  const file = $("projectFile").files[0];
+
+  if (!file) {
+    status("Select a .viz or ZIP file first.");
+    return;
+  }
+
+  try {
+
+    if (!window.JSZip) {
+      throw new Error("ZIP library unavailable. Check internet.");
+    }
+
+    projectZip = await JSZip.loadAsync(file);
+
+    const files = Object.keys(projectZip.files);
+
+    scenePath = files.find(
+      f => f.toLowerCase().endsWith("scene.json")
+    ) || files.find(
+      f => f.toLowerCase().endsWith(".json")
+    );
+
+    if (!scenePath) {
+      throw new Error("Scene JSON not found.");
+    }
+
+    scene = JSON.parse(
+      await projectZip.file(scenePath).async("text")
+    );
+
+    renderLayers();
+
+    $("sceneInfo").textContent =
+      `${scene.compositions?.length||0} compositions | `+
+      `${getElements().length} elements`;
+
+    status("Project imported successfully.");
+
+  } catch (error) {
+
+    status("Import error: " + error.message);
+
+  }
+
+});
+
+function getElements() {
+
+  if (!scene) return [];
+
+  return (scene.compositions || []).flatMap(
+    (composition,ci) =>
+      (composition.elements || []).map(
+        (element,ei) => ({element,ci,ei})
+      )
+  );
+
+}
+
+function renderLayers() {
+
+  const root = $("layers");
+
+  root.innerHTML = "";
+
+  getElements().forEach(({element,ci,ei}) => {
+
+    const button = document.createElement("button");
+
+    button.className = "layer";
+
+    button.textContent =
+      element._name ||
+      element.objType ||
+      "Element";
+
+    if (
+      selectedElement &&
+      selectedElement.ci===ci &&
+      selectedElement.ei===ei
+    ) {
+      button.classList.add("active");
+    }
+
+    button.addEventListener("click", () => {
+
+      selectedElement = {ci,ei};
+
+      renderLayers();
+      renderProperties();
+
+    });
+
+    root.appendChild(button);
+
+  });
+
+}
+
+function renderProperties() {
+
+  const root = $("properties");
+
+  root.innerHTML = "";
+
+  if (!selectedElement) return;
+
+  const element =
+    scene.compositions[selectedElement.ci]
+    .elements[selectedElement.ei];
+
+  Object.entries(element).forEach(([key,value]) => {
+
+    if (
+      !value ||
+      typeof value !== "object" ||
+      !Object.prototype.hasOwnProperty.call(value,"v")
+    ) return;
+
+    const wrap = document.createElement("div");
+
+    wrap.className = "prop";
+
+    const name = document.createElement("span");
+
+    name.textContent = key;
+
+    const input = document.createElement("input");
+
+    const original = value.v;
+
+    if (typeof original === "boolean") {
+
+      input.type = "checkbox";
+      input.checked = original;
+
+      input.onchange = () => {
+        value.v = input.checked;
+      };
+
+    } else if (typeof original === "number") {
+
+      input.type = "number";
+      input.value = original;
+
+      input.onchange = () => {
+
+        const n = Number(input.value);
+
+        if (Number.isFinite(n)) {
+          value.v = n;
+        }
+
+      };
+
+    } else if (typeof original === "string") {
+
+      input.type = "text";
+      input.value = original;
+
+      input.onchange = () => {
+        value.v = input.value;
+      };
+
+    } else {
+
+      input.type = "text";
+      input.value = JSON.stringify(original);
+
+      input.onchange = () => {
+
+        try {
+          value.v = JSON.parse(input.value);
+        } catch {}
+
+      };
+
+    }
+
+    wrap.append(name,input);
+
+    root.appendChild(wrap);
+
+  });
+
+}
+
+// ==================================
+// EXPORT PROJECT
+// ==================================
+
+$("exportProject").addEventListener("click", async () => {
+
+  if (!projectZip || !scene) {
+    status("No project loaded.");
+    return;
+  }
+
+  try {
+
+    projectZip.file(
+      scenePath,
+      JSON.stringify(scene,null,2)
+    );
+
+    const blob = await projectZip.generateAsync({
+      type:"blob",
+      compression:"DEFLATE"
+    });
+
+    download(blob,"CAMBO-VISUALIZER-PROJECT.zip");
+
+    status("Project exported.");
+
+  } catch(error) {
+
+    status("Export error: "+error.message);
+
+  }
+
+});
+
+// ==================================
+// SAVE PNG
+// ==================================
+
+$("savePreview").addEventListener("click", () => {
+
+  canvas.toBlob(blob => {
+
+    if (blob) {
+      download(blob,"CAMBO-VISUALIZER.png");
+    }
+
+  },"image/png");
+
+});
+
+function download(blob,name) {
+
+  const url = URL.createObjectURL(blob);
+
+  const a = document.createElement("a");
+
+  a.href = url;
+  a.download = name;
+
+  a.click();
+
+  setTimeout(() => URL.revokeObjectURL(url),2000);
+
+}
+
+function formatTime(seconds) {
+
+  if (!Number.isFinite(seconds)) return "--:--";
+
+  const m = Math.floor(seconds/60);
+  const s = Math.floor(seconds%60);
+
+  return m+":"+String(s).padStart(2,"0");
+
+}
+
+$("refreshBtn").addEventListener("click",draw);
 
 draw();
+
 </script>
 </body>
 </html>
