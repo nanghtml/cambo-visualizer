@@ -1,112 +1,811 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#090909">
 <title>CAMBO VISUALIZER</title>
+
 <style>
-:root{--gold:#d8b45a;--gold2:#f4d98b;--bg:#090909;--panel:#141414;--muted:#aaa}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f5f1e7;font:14px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-header{padding:17px 16px 12px;border-bottom:1px solid #3b301b;display:flex;align-items:center;justify-content:space-between;gap:10px;position:sticky;top:0;background:#090909ed;z-index:5;backdrop-filter:blur(12px)}
-.brand{font-weight:900;letter-spacing:1.8px;color:var(--gold2);font-size:16px}.sub{color:#8e8369;font-size:10px;letter-spacing:2px}
-main{max-width:1100px;margin:auto;padding:14px;display:grid;gap:14px}.preview-wrap{background:#050505;border:1px solid #4c3c1c;border-radius:16px;overflow:hidden;box-shadow:0 10px 35px #0008}
-.preview-head{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;color:var(--gold);font-size:11px;letter-spacing:1.3px}
-canvas{width:100%;height:auto;display:block;background:#080808;aspect-ratio:16/9;object-fit:contain}
-.status{font-size:11px;color:#9b927e}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.panel{background:linear-gradient(145deg,#191919,#101010);border:1px solid #332a19;border-radius:14px;padding:13px;min-width:0}.panel h2{margin:0 0 12px;color:var(--gold2);font-size:12px;letter-spacing:1.4px;text-transform:uppercase}
-label{display:block;color:#c9c0ae;font-size:12px;margin:10px 0 5px}input,select,button{font:inherit}input[type=text],select,input[type=file]{width:100%;background:#090909;color:#f4eee0;border:1px solid #40351f;border-radius:9px;padding:10px;min-height:40px}input[type=range]{width:100%;accent-color:var(--gold)}input[type=color]{width:100%;height:40px;background:#090909;border:1px solid #40351f;border-radius:9px;padding:3px}
-button{border:1px solid #8b6c2d;background:linear-gradient(135deg,#e6c36d,#9d762b);color:#130f06;font-weight:800;border-radius:10px;padding:11px 13px;cursor:pointer;min-height:42px}
-button.secondary{background:#171717;color:#e5d3a4;border-color:#554321}button:disabled{opacity:.45;cursor:not-allowed}.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}.wide{grid-column:1/-1}.row{display:flex;gap:8px;align-items:center}.row>*{flex:1;min-width:0}.small{font-size:11px;color:#9e9687}.filehint{font-size:11px;color:#9e9687;margin-top:5px}.pill{border:1px solid #4a3a1c;border-radius:99px;padding:5px 9px;color:#cdb06c;font-size:10px}
-footer{text-align:center;color:#756c5a;font-size:11px;padding:8px 0 28px}
-@media(max-width:650px){main{padding:10px}.grid{grid-template-columns:1fr}.panel{padding:12px}header{padding:13px}.brand{font-size:14px}}
+:root {
+  --gold:#d8b45a;
+  --gold2:#f4d98b;
+  --bg:#090909;
+  --panel:#151515;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;background:var(--bg);color:#f5f1e7;
+  font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif
+}
+header {
+  padding:16px;border-bottom:1px solid #443719;
+  display:flex;justify-content:space-between;align-items:center;
+  position:sticky;top:0;background:#090909ed;z-index:5
+}
+.brand {font-weight:900;letter-spacing:2px;color:var(--gold2)}
+.sub {font-size:10px;color:#99865c;letter-spacing:2px}
+.pill {border:1px solid #665022;border-radius:30px;padding:5px 10px;color:var(--gold)}
+main {max-width:1100px;margin:auto;padding:14px;display:grid;gap:14px}
+.preview {
+  background:#050505;border:1px solid #57431e;
+  border-radius:15px;overflow:hidden
+}
+.preview-head {
+  padding:10px 12px;display:flex;justify-content:space-between;
+  color:var(--gold);font-size:11px
+}
+canvas {width:100%;height:auto;display:block;background:#080808}
+.grid {display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.panel {
+  background:linear-gradient(145deg,#191919,#101010);
+  border:1px solid #39301f;border-radius:14px;padding:14px;
+  min-width:0
+}
+.panel h2 {font-size:12px;color:var(--gold2);margin:0 0 12px}
+label {display:block;font-size:12px;color:#c9c0ae;margin:10px 0 5px}
+input,select,button {font:inherit}
+input[type=text],input[type=file],select {
+  width:100%;padding:10px;background:#090909;color:white;
+  border:1px solid #493b24;border-radius:9px;min-height:40px
+}
+input[type=range] {width:100%;accent-color:var(--gold)}
+input[type=color] {width:100%;height:40px;background:#090909}
+button {
+  min-height:43px;padding:10px 13px;border-radius:10px;
+  border:1px solid #94702e;background:linear-gradient(135deg,#e6c36d,#9d762b);
+  color:#130f06;font-weight:800;cursor:pointer
+}
+button.secondary {background:#171717;color:#e5d3a4;border-color:#554321}
+button:disabled {opacity:.45}
+.actions {display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.row {display:flex;gap:10px}
+.row>* {flex:1;min-width:0}
+.wide {grid-column:1/-1}
+.small,.hint {font-size:11px;color:#a69b86}
+.status {color:var(--gold2);font-size:11px}
+footer {text-align:center;color:#756c5a;font-size:11px;padding:15px}
+@media(max-width:650px) {
+  .grid {grid-template-columns:1fr}
+  main {padding:10px}
+}
 </style>
 </head>
+
 <body>
-<header><div><div class="brand">CAMBO VISUALIZER</div><div class="sub">CREATE • CUSTOMIZE • VISUALIZE</div></div><span class="pill">FREE EDITOR</span></header>
+
+<header>
+  <div>
+    <div class="brand">CAMBO VISUALIZER</div>
+    <div class="sub">CREATE • CUSTOMIZE • VISUALIZE</div>
+  </div>
+  <span class="pill">FREE EDITOR</span>
+</header>
+
 <main>
-<section class="preview-wrap">
- <div class="preview-head"><span>LIVE PREVIEW</span><span id="previewSize">1280 × 720</span></div>
- <canvas id="visual" width="1280" height="720"></canvas>
- <div class="preview-head"><span id="audioStatus">NO AUDIO LOADED</span><span class="status" id="playStatus">READY</span></div>
+
+<section class="preview">
+  <div class="preview-head">
+    <span>LIVE PREVIEW</span>
+    <span id="previewSize">1280 × 720</span>
+  </div>
+  <canvas id="visual" width="1280" height="720"></canvas>
+  <div class="preview-head">
+    <span id="audioStatus">NO AUDIO LOADED</span>
+    <span class="status" id="playStatus">READY</span>
+  </div>
 </section>
+
 <div class="grid">
+
 <section class="panel">
-<h2>01 / Audio</h2>
-<label>Choose music file</label><input id="audioFile" type="file" accept="audio/*">
-<div class="filehint">Choose an audio file stored on your iPhone. Audio starts after you press Play.</div>
-<div class="actions" style="margin-top:12px"><button id="playBtn">▶ Play</button><button class="secondary" id="stopBtn">■ Stop</button></div>
+  <h2>01 / AUDIO ENGINE</h2>
+  <label>Choose music file</label>
+  <input id="audioFile" type="file" accept="audio/*">
+  <p class="hint">MP3, M4A, WAV and other browser-supported audio formats.</p>
+  <div class="actions">
+    <button id="playBtn">▶ Play</button>
+    <button class="secondary" id="stopBtn">■ Stop</button>
+  </div>
+  <label>Playback time</label>
+  <div class="row">
+    <span id="currentTime" class="small">00:00</span>
+    <span id="duration" class="small" style="text-align:right">00:00</span>
+  </div>
+  <input id="seek" type="range" min="0" max="1000" value="0">
+  <div id="audioMessage" class="hint">Choose a song to begin.</div>
 </section>
+
 <section class="panel">
-<h2>02 / Visualizer</h2>
-<label>Visualizer type</label><select id="vizType"><option value="bars">Spectrum Bars</option><option value="circle">Circular Spectrum</option><option value="wave">Waveform</option><option value="mirror">Mirror Bars</option></select>
-<label>Bar count <span id="barsVal">64</span></label><input id="bars" type="range" min="16" max="160" value="64">
-<label>Sensitivity <span id="sensVal">1.5</span></label><input id="sensitivity" type="range" min="0.5" max="3" step="0.1" value="1.5">
-<label>Thickness <span id="thickVal">5</span></label><input id="thickness" type="range" min="1" max="16" value="5">
+  <h2>02 / VISUALIZER</h2>
+  <label>Visualizer type</label>
+  <select id="vizType">
+    <option value="bars">Spectrum Bars</option>
+    <option value="circle">Circular Spectrum</option>
+    <option value="wave">Waveform</option>
+    <option value="mirror">Mirror Bars</option>
+  </select>
+  <label>Bar count <span id="barsVal">64</span></label>
+  <input id="bars" type="range" min="16" max="160" value="64">
+  <label>Sensitivity <span id="sensVal">1.5</span></label>
+  <input id="sensitivity" type="range" min="0.5" max="3" step="0.1" value="1.5">
+  <label>Thickness <span id="thickVal">5</span></label>
+  <input id="thickness" type="range" min="1" max="16" value="5">
 </section>
+
 <section class="panel">
-<h2>03 / Background & Logo</h2>
-<label>Background image</label><input id="bgFile" type="file" accept="image/*">
-<label>Background darkness <span id="darkVal">35%</span></label><input id="darkness" type="range" min="0" max="85" value="35">
-<label>Logo image (PNG recommended)</label><input id="logoFile" type="file" accept="image/*">
-<label>Logo size <span id="logoVal">100</span></label><input id="logoSize" type="range" min="30" max="260" value="100">
+  <h2>03 / BACKGROUND & LOGO</h2>
+  <label>Background image</label>
+  <input id="bgFile" type="file" accept="image/*">
+  <label>Background darkness <span id="darkVal">35%</span></label>
+  <input id="darkness" type="range" min="0" max="85" value="35">
+  <label>Logo image</label>
+  <input id="logoFile" type="file" accept="image/*">
+  <label>Logo size <span id="logoVal">100</span></label>
+  <input id="logoSize" type="range" min="30" max="260" value="100">
 </section>
+
 <section class="panel">
-<h2>04 / Text & Colors</h2>
-<label>Title text</label><input id="titleText" type="text" value="CAMBO MUSIC">
-<label>Subtitle</label><input id="subText" type="text" value="MUSIC VISUALIZER">
-<div class="row"><div><label>Visualizer color</label><input id="vizColor" type="color" value="#d8b45a"></div><div><label>Accent color</label><input id="accentColor" type="color" value="#fff0b4"></div></div>
-<label>Text position</label><select id="textPosition"><option value="top">Top center</option><option value="bottom">Bottom center</option><option value="left">Left center</option></select>
+  <h2>04 / TEXT & COLORS</h2>
+  <label>Title</label>
+  <input id="titleText" type="text" value="CAMBO MUSIC">
+  <label>Subtitle</label>
+  <input id="subText" type="text" value="MUSIC VISUALIZER">
+  <div class="row">
+    <div>
+      <label>Visualizer color</label>
+      <input id="vizColor" type="color" value="#d8b45a">
+    </div>
+    <div>
+      <label>Accent color</label>
+      <input id="accentColor" type="color" value="#fff0b4">
+    </div>
+  </div>
+  <label>Text position</label>
+  <select id="textPosition">
+    <option value="top">Top center</option>
+    <option value="bottom">Bottom center</option>
+    <option value="left">Upper center</option>
+  </select>
 </section>
+
 <section class="panel wide">
-<h2>05 / Export video</h2>
-<div class="row"><div><label>Resolution</label><select id="resolution"><option value="1080">1080p (1920 × 1080)</option><option value="4k">4K (3840 × 2160)</option></select></div><div><label>Aspect ratio</label><select id="aspect"><option value="16:9">16:9 YouTube</option><option value="9:16">9:16 TikTok / Reels</option><option value="1:1">1:1 Square</option></select></div></div>
-<div class="actions" style="margin-top:12px"><button id="recordBtn">● Start Export</button><button class="secondary" id="stopRecordBtn" disabled>Stop & Save</button></div>
-<div class="filehint" id="exportStatus">Load a song, press Play, then Start Export. Keep this page open while recording.</div>
+  <h2>05 / EXPORT VIDEO</h2>
+  <div class="row">
+    <div>
+      <label>Resolution</label>
+      <select id="resolution">
+        <option value="1080">1080p</option>
+        <option value="4k">4K</option>
+      </select>
+    </div>
+    <div>
+      <label>Aspect ratio</label>
+      <select id="aspect">
+        <option value="16:9">16:9 YouTube</option>
+        <option value="9:16">9:16 TikTok / Reels</option>
+        <option value="1:1">1:1 Square</option>
+      </select>
+    </div>
+  </div>
+  <div class="actions">
+    <button id="recordBtn">● Start Export</button>
+    <button class="secondary" id="stopRecordBtn" disabled>Stop & Save</button>
+  </div>
+  <p class="hint" id="exportStatus">Upload music and press Play first.</p>
 </section>
+
 </div>
-<footer>CAMBO VISUALIZER • Runs locally in your browser • No account required</footer>
+<footer>CAMBO VISUALIZER • AUDIO ENGINE • DARK GOLD EDITION</footer>
 </main>
+
 <script>
-(()=>{
-const $=id=>document.getElementById(id), canvas=$('visual'),ctx=canvas.getContext('2d');
-let audioCtx=null,source=null,analyser=null,gain=null,buffer=null,playing=false,raf=0,bg=null,logo=null,recorder=null,chunks=[];
-const state={type:'bars',bars:64,sensitivity:1.5,thickness:5,darkness:.35,viz:'#d8b45a',accent:'#fff0b4',title:'CAMBO MUSIC',subtitle:'MUSIC VISUALIZER',position:'top',logoSize:100};
-function loadImage(file,cb){if(!file)return;const url=URL.createObjectURL(file),im=new Image();im.onload=()=>{cb(im);URL.revokeObjectURL(url)};im.src=url}
-$('bgFile').onchange=e=>loadImage(e.target.files[0],im=>bg=im);
-$('logoFile').onchange=e=>loadImage(e.target.files[0],im=>logo=im);
-$('audioFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const ab=await f.arrayBuffer();const ac=new (window.AudioContext||window.webkitAudioContext)();buffer=await ac.decodeAudioData(ab);if(audioCtx)await audioCtx.close();audioCtx=ac;setupAudio();$('audioStatus').textContent=f.name.toUpperCase();$('playStatus').textContent='LOADED';}catch(err){$('exportStatus').textContent='Could not read this audio file. Try MP3, M4A or WAV.'}};
-function setupAudio(){analyser=audioCtx.createAnalyser();analyser.fftSize=2048;analyser.smoothingTimeConstant=.82;gain=audioCtx.createGain();gain.gain.value=1;analyser.connect(gain);gain.connect(audioCtx.destination)}
-async function play(){if(!buffer){$('exportStatus').textContent='Please choose an audio file first.';return}if(!audioCtx) return;if(audioCtx.state==='suspended')await audioCtx.resume();if(source){try{source.stop()}catch(e){}}source=audioCtx.createBufferSource();source.buffer=buffer;source.connect(analyser);source.start();playing=true;$('playStatus').textContent='PLAYING';$('playBtn').textContent='↻ Restart';source.onended=()=>{playing=false;$('playStatus').textContent='ENDED'};draw()}
-$('playBtn').onclick=play;$('stopBtn').onclick=()=>{if(source){try{source.stop()}catch(e){}}playing=false;$('playStatus').textContent='STOPPED'};
-function fitImage(im,w,h){const s=Math.max(w/im.width,h/im.height),iw=im.width*s,ih=im.height*s;ctx.drawImage(im,(w-iw)/2,(h-ih)/2,iw,ih)}
-function draw(){cancelAnimationFrame(raf);const w=canvas.width,h=canvas.height;ctx.clearRect(0,0,w,h);if(bg)fitImage(bg,w,h);else{const g=ctx.createLinearGradient(0,0,w,h);g.addColorStop(0,'#242016');g.addColorStop(.55,'#111');g.addColorStop(1,'#050505');ctx.fillStyle=g;ctx.fillRect(0,0,w,h)}
-ctx.fillStyle=`rgba(0,0,0,${state.darkness})`;ctx.fillRect(0,0,w,h);
-const data=new Uint8Array(analyser?analyser.frequencyBinCount:1024);if(analyser){if(state.type==='wave')analyser.getByteTimeDomainData(data);else analyser.getByteFrequencyData(data)}
-const color=state.viz,accent=state.accent,baseY=h*.77,centerX=w/2,centerY=h*.54;
-ctx.save();ctx.shadowColor=color;ctx.shadowBlur=18;ctx.fillStyle=color;ctx.strokeStyle=color;ctx.lineWidth=state.thickness;
-if(state.type==='circle'){const count=state.bars,r=h*.19;for(let i=0;i<count;i++){const v=analyser?data[Math.floor(i/count*data.length)]:Math.abs(Math.sin(Date.now()/400+i)) * 40;const a=i/count*Math.PI*2-Math.PI/2,len=(v/255)*h*.25*state.sensitivity;const x1=centerX+Math.cos(a)*r,y1=centerY+Math.sin(a)*r,x2=centerX+Math.cos(a)*(r+len),y2=centerY+Math.sin(a)*(r+len);ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke()} }
-else if(state.type==='wave'){ctx.beginPath();for(let i=0;i<data.length;i+=2){const x=i/(data.length-1)*w,y=centerY+(data[i]-128)*h*.0025*state.sensitivity;if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y)}ctx.stroke()}
-else{const n=state.bars,gap=Math.max(2,w/n*.22),bw=w/n-gap;for(let i=0;i<n;i++){const v=analyser?data[Math.floor(i/n*data.length)]:Math.abs(Math.sin(Date.now()/500+i*.3))*65;const bh=Math.max(3,v/255*h*.42*state.sensitivity),x=i*w/n;if(state.type==='mirror'){ctx.fillRect(x,centerY-bh/2,bw,bh)}else{ctx.fillRect(x,baseY-bh,bw,bh);if(state.type==='bars')ctx.fillRect(x,baseY-bh-8,bw,4)}}}
-ctx.restore();
-if(logo){const s=state.logoSize,ratio=logo.width/logo.height,lw=s*ratio,lh=s;ctx.globalAlpha=.95;ctx.drawImage(logo,(w-lw)/2,h*.37-lh/2,lw,lh);ctx.globalAlpha=1}
-ctx.textAlign='center';ctx.fillStyle=accent;ctx.shadowColor='#000';ctx.shadowBlur=10;
-const titleSize=Math.max(22,w*.035);ctx.font=`800 ${titleSize}px -apple-system,Arial`;const ty=state.position==='bottom'?h*.91:state.position==='left'?h*.18:h*.13;ctx.fillText(state.title,w/2,ty);
-ctx.font=`600 ${Math.max(12,w*.014)}px -apple-system,Arial`;ctx.fillStyle='#e7d7ad';ctx.fillText(state.subtitle,w/2,ty+titleSize*.9);
-ctx.shadowBlur=0;
-if(playing)raf=requestAnimationFrame(draw);
+(() => {
+'use strict';
+
+const $ = id => document.getElementById(id);
+const canvas = $('visual');
+const ctx = canvas.getContext('2d');
+
+let audioCtx = null;
+let analyser = null;
+let gain = null;
+let source = null;
+let buffer = null;
+let audioFileData = null;
+let bg = null;
+let logo = null;
+let playing = false;
+let raf = 0;
+let startedAt = 0;
+let pausedAt = 0;
+let recorder = null;
+let chunks = [];
+let exportStream = null;
+let audioDestination = null;
+
+const state = {
+  type:'bars',
+  bars:64,
+  sensitivity:1.5,
+  thickness:5,
+  darkness:.35,
+  viz:'#d8b45a',
+  accent:'#fff0b4',
+  title:'CAMBO MUSIC',
+  subtitle:'MUSIC VISUALIZER',
+  position:'top',
+  logoSize:100
+};
+
+function formatTime(seconds) {
+  if (!Number.isFinite(seconds)) return '00:00';
+  const m = Math.floor(seconds / 60);
+  const s = Math.floor(seconds % 60);
+  return String(m).padStart(2,'0') + ':' +
+         String(s).padStart(2,'0');
 }
-function redraw(){if(!playing)draw()}
-[['vizType','type'],['bars','bars'],['sensitivity','sensitivity'],['thickness','thickness'],['darkness','darkness'],['vizColor','viz'],['accentColor','accent'],['titleText','title'],['subText','subtitle'],['textPosition','position'],['logoSize','logoSize']].forEach(([id,key])=>$(id).addEventListener('input',e=>{let v=e.target.value;if(['bars','thickness','logoSize'].includes(key))v=+v;if(key==='sensitivity')v=+v;if(key==='darkness')v=+v/100;state[key]=v;const labels={bars:'barsVal',sensitivity:'sensVal',thickness:'thickVal',darkness:'darkVal',logoSize:'logoVal'};if(labels[key])$(labels[key]).textContent=key==='darkness'?Math.round(v*100)+'%':v;redraw()}));
-$('resolution').onchange=()=>{$('previewSize').textContent=$('resolution').value==='4k'?'3840 × 2160':'1920 × 1080'};
-$('aspect').onchange=redraw;
-function setCanvasSize(){const res=$('resolution').value,asp=$('aspect').value,base=res==='4k'?3840:1920;if(asp==='9:16'){canvas.width=Math.round(base*9/16);canvas.height=base}else if(asp==='1:1'){canvas.width=base;canvas.height=base}else{canvas.width=base;canvas.height=base*9/16}draw()}
-$('recordBtn').onclick=async()=>{if(!buffer){$('exportStatus').textContent='Choose an audio file first.';return}if(!playing)await play();setCanvasSize();if(!canvas.captureStream||!window.MediaRecorder){$('exportStatus').textContent='Video recording is not supported in this browser. Try the latest Safari or Chrome.';return}
-try{const stream=canvas.captureStream(30);if(audioCtx&&gain){const dest=audioCtx.createMediaStreamDestination();gain.connect(dest);dest.stream.getAudioTracks().forEach(t=>stream.addTrack(t))}
-let mime='';for(const m of ['video/mp4;codecs=h264,aac','video/mp4','video/webm;codecs=vp9,opus','video/webm'])if(MediaRecorder.isTypeSupported(m)){mime=m;break}
-recorder=new MediaRecorder(stream,mime?{mimeType:mime,videoBitsPerSecond:$('resolution').value==='4k'?18000000:8000000}:undefined);chunks=[];recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};recorder.onstop=()=>{const type=recorder.mimeType||'video/webm',blob=new Blob(chunks,{type}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='cambo-visualizer.'+(type.includes('mp4')?'mp4':'webm');a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);$('exportStatus').textContent='Export ready. If the file does not appear, check Downloads in Files.';stream.getTracks().forEach(t=>t.stop())};recorder.start(1000);$('recordBtn').disabled=true;$('stopRecordBtn').disabled=false;$('exportStatus').textContent='Recording… keep this tab open. Press Stop & Save when finished.'}catch(e){$('exportStatus').textContent='Could not start recording: '+e.message}};
-$('stopRecordBtn').onclick=()=>{if(recorder&&recorder.state!=='inactive')recorder.stop();$('recordBtn').disabled=false;$('stopRecordBtn').disabled=true};
+
+function message(text) {
+  $('audioMessage').textContent = text;
+}
+
+function setupAudio() {
+  if (!audioCtx) return;
+
+  analyser = audioCtx.createAnalyser();
+  analyser.fftSize = 2048;
+  analyser.smoothingTimeConstant = 0.82;
+
+  gain = audioCtx.createGain();
+  gain.gain.value = 1;
+
+  // Audio output and visualizer use the same audio signal.
+  analyser.connect(gain);
+  gain.connect(audioCtx.destination);
+}
+
+async function unlockAudio() {
+  const AudioContextClass =
+    window.AudioContext || window.webkitAudioContext;
+
+  if (!AudioContextClass) {
+    throw new Error('Web Audio API is not supported.');
+  }
+
+  if (!audioCtx) {
+    audioCtx = new AudioContextClass();
+    setupAudio();
+  }
+
+  if (audioCtx.state !== 'running') {
+    await audioCtx.resume();
+  }
+
+  if (audioCtx.state !== 'running') {
+    throw new Error('AudioContext could not start.');
+  }
+}
+
+$('audioFile').addEventListener('change', async e => {
+  const file = e.target.files && e.target.files[0];
+  if (!file) return;
+
+  stopPlayback();
+
+  buffer = null;
+  audioFileData = file;
+
+  $('audioStatus').textContent = file.name;
+  $('playStatus').textContent = 'LOADING';
+  $('playBtn').disabled = true;
+  message('Audio file selected. Press Play to load and play.');
+
+  try {
+    // Keep the selected file. Decode it after Play is tapped.
+    // This helps preserve iPhone Safari user activation.
+    $('playStatus').textContent = 'READY';
+    $('playBtn').disabled = false;
+    $('exportStatus').textContent =
+      'File selected. Press Play to start audio.';
+  } catch (err) {
+    message(err.message);
+    $('playBtn').disabled = false;
+  }
+});
+
+async function loadAudioIfNeeded() {
+  if (buffer) return;
+
+  if (!audioFileData) {
+    throw new Error('Please upload a song first.');
+  }
+
+  const arrayBuffer = await audioFileData.arrayBuffer();
+
+  buffer = await audioCtx.decodeAudioData(arrayBuffer.slice(0));
+
+  $('duration').textContent = formatTime(buffer.duration);
+  $('seek').value = 0;
+}
+
+async function play() {
+  if (!audioFileData && !buffer) {
+    message('Please upload a song first.');
+    return;
+  }
+
+  try {
+    $('playBtn').disabled = true;
+
+    // Must be called from the user's Play button interaction.
+    await unlockAudio();
+
+    await loadAudioIfNeeded();
+
+    if (source) {
+      try { source.stop(); } catch(e) {}
+      try { source.disconnect(); } catch(e) {}
+      source = null;
+    }
+
+    source = audioCtx.createBufferSource();
+    source.buffer = buffer;
+    source.connect(analyser);
+
+    source.onended = () => {
+      if (playing) {
+        playing = false;
+        pausedAt = 0;
+        $('playStatus').textContent = 'ENDED';
+        $('playBtn').textContent = '▶ Play';
+        cancelAnimationFrame(raf);
+      }
+    };
+
+    startedAt = audioCtx.currentTime;
+    pausedAt = 0;
+
+    source.start(0);
+    playing = true;
+
+    $('playStatus').textContent = 'PLAYING';
+    $('playBtn').textContent = '↻ Restart';
+    $('exportStatus').textContent = 'Audio is playing.';
+    message('Playing successfully.');
+
+    draw();
+    updateTime();
+
+  } catch(err) {
+    console.error('CAMBO Audio Error:', err);
+
+    $('playStatus').textContent = 'ERROR';
+    message('Playback error: ' + err.message);
+    $('exportStatus').textContent = err.message;
+
+  } finally {
+    $('playBtn').disabled = false;
+  }
+}
+
+function stopPlayback() {
+  if (source) {
+    try { source.stop(); } catch(e) {}
+    try { source.disconnect(); } catch(e) {}
+    source = null;
+  }
+
+  playing = false;
+  pausedAt = 0;
+  cancelAnimationFrame(raf);
+
+  $('playStatus').textContent = 'STOPPED';
+  $('playBtn').textContent = '▶ Play';
+
+  if (buffer) {
+    $('seek').value = 0;
+    $('currentTime').textContent = '00:00';
+  }
+
+  draw();
+}
+
+function updateTime() {
+  if (!playing || !audioCtx || !buffer) return;
+
+  const current = Math.max(0, audioCtx.currentTime - startedAt);
+  $('currentTime').textContent = formatTime(current);
+
+  const percent = buffer.duration
+    ? (current / buffer.duration) * 1000
+    : 0;
+
+  $('seek').value = Math.min(1000, percent);
+
+  if (current < buffer.duration) {
+    requestAnimationFrame(updateTime);
+  }
+}
+
+$('playBtn').addEventListener('click', play);
+$('stopBtn').addEventListener('click', stopPlayback);
+
+function loadImage(file, callback) {
+  if (!file) return;
+
+  const url = URL.createObjectURL(file);
+  const img = new Image();
+
+  img.onload = () => {
+    callback(img);
+    URL.revokeObjectURL(url);
+    redraw();
+  };
+
+  img.onerror = () => {
+    URL.revokeObjectURL(url);
+    message('Could not load image.');
+  };
+
+  img.src = url;
+}
+
+$('bgFile').addEventListener('change', e => {
+  loadImage(e.target.files[0], img => bg = img);
+});
+
+$('logoFile').addEventListener('change', e => {
+  loadImage(e.target.files[0], img => logo = img);
+});
+
+function fitImage(img,w,h) {
+  const scale = Math.max(w/img.width,h/img.height);
+  const iw = img.width * scale;
+  const ih = img.height * scale;
+
+  ctx.drawImage(img,(w-iw)/2,(h-ih)/2,iw,ih);
+}
+
+function draw() {
+  cancelAnimationFrame(raf);
+
+  const w = canvas.width;
+  const h = canvas.height;
+
+  ctx.clearRect(0,0,w,h);
+
+  if (bg) {
+    fitImage(bg,w,h);
+  } else {
+    const gradient = ctx.createLinearGradient(0,0,w,h);
+    gradient.addColorStop(0,'#302719');
+    gradient.addColorStop(.55,'#111');
+    gradient.addColorStop(1,'#050505');
+    ctx.fillStyle = gradient;
+    ctx.fillRect(0,0,w,h);
+  }
+
+  ctx.fillStyle = `rgba(0,0,0,${state.darkness})`;
+  ctx.fillRect(0,0,w,h);
+
+  const data = new Uint8Array(
+    analyser ? analyser.frequencyBinCount : 1024
+  );
+
+  if (analyser) {
+    if (state.type === 'wave') {
+      analyser.getByteTimeDomainData(data);
+    } else {
+      analyser.getByteFrequencyData(data);
+    }
+  }
+
+  const color = state.viz;
+  const accent = state.accent;
+  const baseY = h * .77;
+  const centerX = w / 2;
+  const centerY = h * .54;
+
+  ctx.save();
+  ctx.shadowColor = color;
+  ctx.shadowBlur = 18;
+  ctx.fillStyle = color;
+  ctx.strokeStyle = color;
+  ctx.lineWidth = state.thickness;
+
+  if (state.type === 'circle') {
+    const count = state.bars;
+    const radius = h * .19;
+
+    for (let i=0; i<count; i++) {
+      const index = Math.floor(i/count*data.length);
+      const value = analyser ? data[index] : 0;
+      const angle = i/count*Math.PI*2-Math.PI/2;
+      const length = value/255*h*.25*state.sensitivity;
+
+      ctx.beginPath();
+      ctx.moveTo(
+        centerX+Math.cos(angle)*radius,
+        centerY+Math.sin(angle)*radius
+      );
+      ctx.lineTo(
+        centerX+Math.cos(angle)*(radius+length),
+        centerY+Math.sin(angle)*(radius+length)
+      );
+      ctx.stroke();
+    }
+
+  } else if (state.type === 'wave') {
+    ctx.beginPath();
+
+    for (let i=0; i<data.length; i+=2) {
+      const x = i/(data.length-1)*w;
+      const y = centerY+(data[i]-128)*h*.0025*state.sensitivity;
+
+      if (i===0) ctx.moveTo(x,y);
+      else ctx.lineTo(x,y);
+    }
+
+    ctx.stroke();
+
+  } else {
+    const count = state.bars;
+    const gap = Math.max(2,w/count*.22);
+    const barWidth = w/count-gap;
+
+    for (let i=0; i<count; i++) {
+      const index = Math.floor(i/count*data.length);
+      const value = analyser ? data[index] : 0;
+      const barHeight = Math.max(
+        3,value/255*h*.42*state.sensitivity
+      );
+      const x = i*w/count;
+
+      if (state.type === 'mirror') {
+        ctx.fillRect(
+          x,centerY-barHeight/2,barWidth,barHeight
+        );
+      } else {
+        ctx.fillRect(
+          x,baseY-barHeight,barWidth,barHeight
+        );
+        ctx.fillRect(x,baseY-barHeight-8,barWidth,4);
+      }
+    }
+  }
+
+  ctx.restore();
+
+  if (logo) {
+    const size = state.logoSize;
+    const ratio = logo.width/logo.height;
+    const logoWidth = size*ratio;
+
+    ctx.drawImage(
+      logo,(w-logoWidth)/2,centerY-size/2,
+      logoWidth,size
+    );
+  }
+
+  ctx.textAlign = 'center';
+  ctx.fillStyle = accent;
+  ctx.shadowColor = '#000';
+  ctx.shadowBlur = 10;
+
+  const titleSize = Math.max(22,w*.035);
+  const titleY = state.position === 'bottom'
+    ? h*.91
+    : state.position === 'left' ? h*.18 : h*.13;
+
+  ctx.font = `800 ${titleSize}px Arial`;
+  ctx.fillText(state.title,w/2,titleY);
+
+  ctx.font = `600 ${Math.max(12,w*.014)}px Arial`;
+  ctx.fillText(state.subtitle,w/2,titleY+titleSize*.9);
+
+  ctx.shadowBlur = 0;
+
+  if (playing) {
+    raf = requestAnimationFrame(draw);
+  }
+}
+
+function redraw() {
+  if (!playing) draw();
+}
+
+const controls = [
+  ['vizType','type'],
+  ['bars','bars'],
+  ['sensitivity','sensitivity'],
+  ['thickness','thickness'],
+  ['darkness','darkness'],
+  ['vizColor','viz'],
+  ['accentColor','accent'],
+  ['titleText','title'],
+  ['subText','subtitle'],
+  ['textPosition','position'],
+  ['logoSize','logoSize']
+];
+
+controls.forEach(([id,key]) => {
+  $(id).addEventListener('input',e => {
+    let value = e.target.value;
+
+    if (['bars','thickness','logoSize','sensitivity'].includes(key)) {
+      value = Number(value);
+    }
+
+    if (key === 'darkness') value = Number(value)/100;
+
+    state[key] = value;
+
+    const labels = {
+      bars:'barsVal',
+      sensitivity:'sensVal',
+      thickness:'thickVal',
+      darkness:'darkVal',
+      logoSize:'logoVal'
+    };
+
+    if (labels[key]) {
+      $(labels[key]).textContent =
+        key === 'darkness'
+          ? Math.round(value*100)+'%'
+          : value;
+    }
+
+    redraw();
+  });
+});
+
+$('seek').addEventListener('change', e => {
+  if (!buffer || !audioCtx) return;
+
+  message('To seek audio, stop and press Play to restart.');
+  e.target.value = 0;
+});
+
+$('resolution').addEventListener('change', () => {
+  $('previewSize').textContent =
+    $('resolution').value === '4k'
+      ? '3840 × 2160'
+      : '1920 × 1080';
+});
+
+function setCanvasSize() {
+  const resolution = $('resolution').value;
+  const aspect = $('aspect').value;
+  const base = resolution === '4k' ? 3840 : 1920;
+
+  if (aspect === '9:16') {
+    canvas.width = Math.round(base*9/16);
+    canvas.height = base;
+  } else if (aspect === '1:1') {
+    canvas.width = base;
+    canvas.height = base;
+  } else {
+    canvas.width = base;
+    canvas.height = Math.round(base*9/16);
+  }
+
+  draw();
+}
+
+$('recordBtn').addEventListener('click', async () => {
+  if (!buffer) {
+    $('exportStatus').textContent =
+      'Load and play a song before exporting.';
+    return;
+  }
+
+  if (!playing) {
+    $('exportStatus').textContent =
+      'Press Play first, then Start Export.';
+    return;
+  }
+
+  if (!canvas.captureStream || !window.MediaRecorder) {
+    $('exportStatus').textContent =
+      'Video recording is not supported in this browser.';
+    return;
+  }
+
+  try {
+    setCanvasSize();
+
+    const stream = canvas.captureStream(30);
+    exportStream = stream;
+
+    if (audioCtx && gain) {
+      audioDestination = audioCtx.createMediaStreamDestination();
+      gain.connect(audioDestination);
+
+      audioDestination.stream.getAudioTracks().forEach(track => {
+        stream.addTrack(track);
+      });
+    }
+
+    let mime = '';
+
+    const formats = [
+      'video/mp4',
+      'video/webm;codecs=vp9,opus',
+      'video/webm'
+    ];
+
+    for (const format of formats) {
+      if (MediaRecorder.isTypeSupported(format)) {
+        mime = format;
+        break;
+      }
+    }
+
+    recorder = new MediaRecorder(
+      stream,
+      mime ? {mimeType:mime} : undefined
+    );
+
+    chunks = [];
+
+    recorder.ondataavailable = e => {
+      if (e.data && e.data.size) chunks.push(e.data);
+    };
+
+    recorder.onstop = () => {
+      const type = recorder.mimeType || 'video/webm';
+      const blob = new Blob(chunks,{type});
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+
+      link.href = url;
+      link.download =
+        'cambo-visualizer.' +
+        (type.includes('mp4') ? 'mp4' : 'webm');
+
+      link.click();
+
+      setTimeout(() => URL.revokeObjectURL(url),30000);
+
+      if (exportStream) {
+        exportStream.getTracks().forEach(track => track.stop());
+        exportStream = null;
+      }
+
+      $('exportStatus').textContent =
+        'Export finished. Check your Downloads folder.';
+    };
+
+    recorder.start(1000);
+
+    $('recordBtn').disabled = true;
+    $('stopRecordBtn').disabled = false;
+
+    $('exportStatus').textContent =
+      'Recording... Keep this page open.';
+
+  } catch(err) {
+    console.error('Export error:',err);
+    $('exportStatus').textContent =
+      'Export failed: '+err.message;
+  }
+});
+
+$('stopRecordBtn').addEventListener('click', () => {
+  if (recorder && recorder.state !== 'inactive') {
+    recorder.stop();
+  }
+
+  $('recordBtn').disabled = false;
+  $('stopRecordBtn').disabled = true;
+});
+
 draw();
+
 })();
 </script>
-</body></html>
+
+</body>
+</html>
