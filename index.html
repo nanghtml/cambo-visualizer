@@ -3,189 +3,310 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#090909">
-<title>CAMBO VISUALIZER</title>
+<title>CAMBO VISUALIZER V4</title>
 <style>
-:root{--gold:#d8b45a;--bg:#090909;--panel:#151515}
+:root{
+ --gold:#d8b45a;
+ --gold2:#f5d995;
+ --bg:#090909;
+ --panel:#151515;
+ --border:#554323;
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:#eee;font:14px Arial,sans-serif}
-header{padding:17px;border-bottom:1px solid #57451f;display:flex;justify-content:space-between;align-items:center}
-.brand{color:#f1d58d;font-weight:900;letter-spacing:2px;font-size:19px}
-.sub{font-size:10px;color:#9d8754;letter-spacing:2px;margin-top:4px}
-.tag{border:1px solid #8b6c2b;padding:6px 10px;border-radius:20px;color:var(--gold);font-size:11px}
-main{max-width:1000px;margin:auto;padding:13px;display:grid;gap:13px}
-.panel{background:linear-gradient(140deg,#1b1b1b,#101010);border:1px solid #41351e;border-radius:13px;padding:14px}
-h2{font-size:12px;color:var(--gold);letter-spacing:1px;margin:0 0 12px}
+body{
+ margin:0;background:var(--bg);color:#eee;
+ font-family:Arial,sans-serif;
+}
+header{
+ padding:17px;border-bottom:1px solid var(--border);
+ display:flex;align-items:center;justify-content:space-between;
+}
+.brand{font-weight:900;letter-spacing:2px;color:var(--gold2);font-size:19px}
+.sub{font-size:10px;color:#968052;letter-spacing:2px;margin-top:4px}
+.tag{border:1px solid var(--gold);padding:7px 10px;border-radius:20px;color:var(--gold);font-size:10px}
+main{max-width:1100px;margin:auto;padding:12px;display:grid;gap:13px}
+.panel{
+ background:linear-gradient(145deg,#1b1b1b,#101010);
+ border:1px solid var(--border);border-radius:13px;padding:14px;
+}
+h2{font-size:12px;color:var(--gold);letter-spacing:1.5px;margin:0 0 12px}
 .preview{padding:0;overflow:hidden}
-.previewbar{padding:10px 13px;display:flex;justify-content:space-between;color:var(--gold);font-size:11px}
-canvas{width:100%;height:auto;display:block;background:#050505}
-video{width:100%;max-height:220px;background:#000;display:none}
+.previewbar{
+ padding:11px 13px;display:flex;justify-content:space-between;
+ font-size:11px;color:var(--gold);
+}
+canvas{width:100%;height:auto;display:block;background:#050505;touch-action:none}
+video{
+ width:100%;max-height:220px;background:#000;
+ display:none;
+}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
-label{display:block;color:#c8bda6;font-size:12px;margin:11px 0 5px}
-input,select{width:100%;background:#080808;color:white;border:1px solid #504027;border-radius:8px;padding:10px;min-height:40px}
+label{display:block;font-size:12px;color:#c8bda6;margin:12px 0 5px}
+input,select{
+ width:100%;min-height:40px;padding:10px;
+ color:#fff;background:#080808;border:1px solid #504027;border-radius:8px;
+}
 input[type=range]{padding:0;accent-color:var(--gold)}
 input[type=color]{height:40px;padding:3px}
-button{border:1px solid #b18a39;border-radius:9px;background:linear-gradient(135deg,#efd28a,#a57b2c);color:#171106;font-weight:bold;padding:12px;min-height:43px;cursor:pointer}
+button{
+ min-height:43px;padding:11px;border-radius:9px;
+ border:1px solid #b18a39;
+ background:linear-gradient(135deg,#efd28a,#a57b2c);
+ color:#171106;font-weight:bold;cursor:pointer;
+}
 button.secondary{background:#191919;color:#e7d5a3;border-color:#574629}
-button:disabled{opacity:.45}
+button:disabled{opacity:.4}
 .actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}
 .row{display:flex;gap:10px}
 .row>div{flex:1;min-width:0}
-.small{font-size:11px;color:#aaa18f}
-.status{color:var(--gold);font-size:11px}
-.hint{color:#938b7b;font-size:11px;line-height:1.6}
-footer{text-align:center;color:#706650;font-size:11px;padding:18px}
-@media(max-width:650px){.grid{grid-template-columns:1fr}main{padding:9px}}
+.small,.hint{font-size:11px;color:#a49a88;line-height:1.6}
+.status{font-size:11px;color:var(--gold)}
+.presetGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.presetGrid button{font-size:11px;padding:9px 4px}
+footer{text-align:center;color:#71664e;font-size:11px;padding:20px}
+@media(max-width:650px){
+ .grid{grid-template-columns:1fr}
+ main{padding:9px}
+ .presetGrid{grid-template-columns:repeat(2,1fr)}
+}
 </style>
 </head>
+
 <body>
 <header>
- <div><div class="brand">CAMBO VISUALIZER</div><div class="sub">CREATE YOUR MUSIC VISUAL</div></div>
- <span class="tag">PREMIUM DARK GOLD</span>
+ <div>
+  <div class="brand">CAMBO VISUALIZER</div>
+  <div class="sub">MUSIC VISUALIZER STUDIO</div>
+ </div>
+ <span class="tag">VERSION 4.0</span>
 </header>
 
 <main>
+
 <section class="panel preview">
- <div class="previewbar"><span>LIVE PREVIEW</span><span id="resolutionLabel">1280 × 720</span></div>
- <canvas id="visual" width="1280" height="720"></canvas>
+ <div class="previewbar">
+  <span>LIVE PREVIEW</span>
+  <span id="resolutionLabel">1920 × 1080</span>
+ </div>
+ <canvas id="visual" width="1920" height="1080"></canvas>
  <video id="videoPlayer" playsinline webkit-playsinline controls></video>
- <div class="previewbar"><span id="fileLabel">NO FILE SELECTED</span><span class="status" id="status">READY</span></div>
+ <div class="previewbar">
+  <span id="fileLabel">NO MEDIA SELECTED</span>
+  <span id="status" class="status">READY</span>
+ </div>
 </section>
 
 <div class="grid">
+
 <section class="panel">
  <h2>01 / MEDIA PLAYER</h2>
  <label>Upload MP3 / MP4 / MOV</label>
  <input id="mediaFile" type="file" accept=".mp3,.mp4,.mov,.m4a,.wav,audio/*,video/mp4,video/quicktime">
- <p class="hint">Choose an audio or video file from your iPhone.</p>
+ <p class="hint">Supported formats depend on your browser and file codec.</p>
+
  <div class="actions">
-  <button id="play">▶ PLAY</button>
-  <button class="secondary" id="pause">Ⅱ PAUSE</button>
-  <button class="secondary" id="stop">■ STOP</button>
-  <button class="secondary" id="restart">↻ RESTART</button>
+  <button id="play">PLAY</button>
+  <button id="pause" class="secondary">PAUSE</button>
+  <button id="stop" class="secondary">STOP</button>
+  <button id="restart" class="secondary">RESTART</button>
  </div>
- <label>Progress</label>
- <div class="row"><div class="small" id="current">00:00</div><div class="small" id="duration" style="text-align:right">00:00</div></div>
+
+ <label>Playback Progress</label>
+ <div class="row">
+  <div class="small" id="current">00:00</div>
+  <div class="small" id="duration" style="text-align:right">00:00</div>
+ </div>
  <input type="range" id="seek" min="0" max="1000" value="0">
- <div id="message" class="hint">Upload a file to start.</div>
+ <p id="message" class="hint">Upload a media file to start.</p>
 </section>
 
 <section class="panel">
- <h2>02 / SPECTRUM</h2>
+ <h2>02 / VISUALIZER STYLES</h2>
  <label>Visualizer Style</label>
  <select id="style">
   <option value="bars">Spectrum Bars</option>
   <option value="circle">Royal Circle</option>
   <option value="wave">Neon Wave</option>
   <option value="mirror">Mirror Spectrum</option>
+  <option value="radial">Radial Spectrum</option>
+  <option value="dual">Dual Wave</option>
+  <option value="equalizer">Classic Equalizer</option>
+  <option value="particles">Particle Visualizer</option>
+  <option value="ring">Spectrum Ring</option>
  </select>
+
  <label>Bar Count <span id="barValue">64</span></label>
  <input id="barCount" type="range" min="16" max="160" value="64">
+
  <label>Sensitivity <span id="sensValue">1.5</span></label>
  <input id="sensitivity" type="range" min=".5" max="3" step=".1" value="1.5">
+
  <label>Thickness <span id="thickValue">5</span></label>
  <input id="thickness" type="range" min="1" max="16" value="5">
 </section>
 
 <section class="panel">
- <h2>03 / BACKGROUND & LOGO</h2>
- <label>Background Image</label>
- <input id="backgroundFile" type="file" accept="image/*">
- <label>Background Darkness <span id="darkValue">35%</span></label>
- <input id="darkness" type="range" min="0" max="90" value="35">
- <label>Logo Image</label>
+ <h2>03 / LOGO POSITION & SIZE</h2>
+ <label>Upload Logo</label>
  <input id="logoFile" type="file" accept="image/*">
- <label>Logo Size <span id="logoValue">100</span></label>
- <input id="logoSize" type="range" min="30" max="260" value="100">
+
+ <label>Logo Size <span id="logoValue">150</span></label>
+ <input id="logoSize" type="range" min="30" max="500" value="150">
+
+ <label>Position X <span id="logoXValue">50%</span></label>
+ <input id="logoX" type="range" min="0" max="100" value="50">
+
+ <label>Position Y <span id="logoYValue">53%</span></label>
+ <input id="logoY" type="range" min="0" max="100" value="53">
+
+ <label>Logo Rotation <span id="rotationValue">0°</span></label>
+ <input id="logoRotation" type="range" min="-180" max="180" value="0">
+
+ <p class="hint">Touch and drag the logo on the preview to move it.</p>
+ <button id="centerLogo" class="secondary" style="width:100%">CENTER LOGO</button>
 </section>
 
 <section class="panel">
- <h2>04 / TEXT & COLORS</h2>
- <label>Title</label><input id="title" type="text" value="CAMBO MUSIC">
- <label>Subtitle</label><input id="subtitle" type="text" value="MUSIC VISUALIZER">
+ <h2>04 / BACKGROUND</h2>
+ <label>Background Image</label>
+ <input id="backgroundFile" type="file" accept="image/*">
+
+ <label>Background Darkness <span id="darkValue">35%</span></label>
+ <input id="darkness" type="range" min="0" max="90" value="35">
+
+ <label>Background Color</label>
+ <input id="backgroundColor" type="color" value="#17100a">
+</section>
+
+<section class="panel">
+ <h2>05 / TEXT & COLORS</h2>
+ <label>Title</label>
+ <input id="title" type="text" value="CAMBO MUSIC">
+
+ <label>Subtitle</label>
+ <input id="subtitle" type="text" value="MUSIC VISUALIZER">
+
  <div class="row">
-  <div><label>Spectrum Color</label><input id="color" type="color" value="#d8b45a"></div>
-  <div><label>Text Color</label><input id="textColor" type="color" value="#fff0b4"></div>
+  <div>
+   <label>Spectrum Color</label>
+   <input id="color" type="color" value="#d8b45a">
+  </div>
+  <div>
+   <label>Text Color</label>
+   <input id="textColor" type="color" value="#fff0b4">
+  </div>
+ </div>
+</section>
+
+<section class="panel">
+ <h2>06 / QUICK PRESETS</h2>
+ <div class="presetGrid">
+  <button data-preset="gold">GOLD PULSE</button>
+  <button data-preset="royal">ROYAL CIRCLE</button>
+  <button data-preset="neon">NEON WAVE</button>
+  <button data-preset="mirror">MIRROR GOLD</button>
+  <button data-preset="radial">RADIAL FIRE</button>
+  <button data-preset="minimal">MINIMAL</button>
  </div>
 </section>
 
 <section class="panel" style="grid-column:1/-1">
- <h2>05 / VIDEO EXPORT</h2>
+ <h2>07 / VIDEO EXPORT</h2>
  <div class="row">
-  <div><label>Resolution</label><select id="quality"><option value="1080">1080p</option><option value="4k">4K</option></select></div>
-  <div><label>Aspect Ratio</label><select id="aspect"><option value="16:9">16:9</option><option value="9:16">9:16</option><option value="1:1">1:1</option></select></div>
+  <div>
+   <label>Resolution</label>
+   <select id="quality">
+    <option value="1080">1080p</option>
+    <option value="4k">4K</option>
+   </select>
+  </div>
+  <div>
+   <label>Aspect Ratio</label>
+   <select id="aspect">
+    <option value="16:9">16:9</option>
+    <option value="9:16">9:16</option>
+    <option value="1:1">1:1</option>
+   </select>
+  </div>
  </div>
  <div class="actions">
-  <button id="export">● START EXPORT</button>
-  <button class="secondary" id="finish" disabled>STOP & SAVE</button>
+  <button id="export">START EXPORT</button>
+  <button id="finish" class="secondary" disabled>STOP & SAVE</button>
  </div>
- <p id="exportMessage" class="hint">Start playing your media before exporting.</p>
+ <p id="exportMessage" class="hint">Play media before starting export.</p>
 </section>
+
 </div>
-<footer>CAMBO VISUALIZER • AUDIO ENGINE • VERSION 3</footer>
+<footer>CAMBO VISUALIZER V4 • DARK GOLD PREMIUM</footer>
 </main>
 
 <script>
-(() => {
+(()=>{
 'use strict';
 
-const $ = id => document.getElementById(id);
-const canvas = $('visual');
-const ctx = canvas.getContext('2d');
-const video = $('videoPlayer');
+const $=id=>document.getElementById(id);
+const canvas=$('visual');
+const ctx=canvas.getContext('2d');
+const video=$('videoPlayer');
 
-let audioContext = null;
-let analyser = null;
-let mediaSource = null;
-let media = null;
-let mediaURL = null;
-let background = null;
-let logo = null;
-let animation = 0;
-let recorder = null;
-let recordingStream = null;
-let chunks = [];
-let recording = false;
+let audioContext=null;
+let analyser=null;
+let mediaSource=null;
+let media=null;
+let mediaURL=null;
+let background=null;
+let logo=null;
+let animation=0;
+let recorder=null;
+let recordingStream=null;
+let chunks=[];
+let recordingDestination=null;
+let drag=false;
 
-const config = {
- style:'bars', count:64, sensitivity:1.5,
- thickness:5, darkness:.35, color:'#d8b45a',
- textColor:'#fff0b4', title:'CAMBO MUSIC',
- subtitle:'MUSIC VISUALIZER', logoSize:100
+const config={
+ style:'bars',
+ count:64,
+ sensitivity:1.5,
+ thickness:5,
+ darkness:.35,
+ color:'#d8b45a',
+ textColor:'#fff0b4',
+ title:'CAMBO MUSIC',
+ subtitle:'MUSIC VISUALIZER',
+ logoSize:150,
+ logoX:.5,
+ logoY:.53,
+ logoRotation:0,
+ backgroundColor:'#17100a'
 };
 
-function fmt(t) {
- if(!Number.isFinite(t)) return '00:00';
- return String(Math.floor(t/60)).padStart(2,'0')+':'+
- String(Math.floor(t%60)).padStart(2,'0');
+function fmt(t){
+ if(!Number.isFinite(t))return '00:00';
+ return String(Math.floor(t/60)).padStart(2,'0')+':'+String(Math.floor(t%60)).padStart(2,'0');
 }
 
-function say(t){$('message').textContent=t;}
+function message(t){$('message').textContent=t;}
 
-function initAudio() {
- if(audioContext) return;
-
- const AC = window.AudioContext || window.webkitAudioContext;
- if(!AC) throw new Error('Web Audio API unavailable');
-
- audioContext = new AC();
- analyser = audioContext.createAnalyser();
- analyser.fftSize = 2048;
- analyser.smoothingTimeConstant = .82;
-
- // One MediaElementSource per media element.
- mediaSource = audioContext.createMediaElementSource(media);
+function initAudio(){
+ if(audioContext)return;
+ const AC=window.AudioContext||window.webkitAudioContext;
+ if(!AC)throw new Error('Web Audio API unavailable');
+ audioContext=new AC();
+ analyser=audioContext.createAnalyser();
+ analyser.fftSize=2048;
+ analyser.smoothingTimeConstant=.82;
+ mediaSource=audioContext.createMediaElementSource(media);
  mediaSource.connect(analyser);
  analyser.connect(audioContext.destination);
 }
 
-$('mediaFile').addEventListener('change',e=>{
+$('mediaFile').onchange=e=>{
  const file=e.target.files[0];
  if(!file)return;
 
  stop();
-
  if(mediaURL)URL.revokeObjectURL(mediaURL);
 
  if(media){
@@ -196,83 +317,70 @@ $('mediaFile').addEventListener('change',e=>{
 
  const isVideo=/\.(mp4|mov)$/i.test(file.name);
  media=isVideo?video:document.createElement('audio');
+
+ video.style.display=isVideo?'block':'none';
+
  mediaURL=URL.createObjectURL(file);
-
- if(isVideo){
-  video.style.display='block';
-  media=video;
- }else{
-  video.style.display='none';
-  media=media;
- }
-
  media.src=mediaURL;
  media.preload='auto';
  media.load();
 
  $('fileLabel').textContent=file.name;
  $('status').textContent='LOADING';
- say('Loading media...');
+ message('Loading media...');
 
  media.onloadedmetadata=()=>{
   $('status').textContent='READY';
   $('duration').textContent=fmt(media.duration);
-  say('File loaded. Press PLAY.');
+  message('Media loaded. Press PLAY.');
  };
 
  media.onerror=()=>{
   $('status').textContent='ERROR';
-  say('Cannot play this codec. Try MP3 or H.264/AAC MP4.');
+  message('Cannot decode this file. Try MP3 or H.264/AAC MP4.');
  };
 
  media.onended=()=>{
   $('status').textContent='ENDED';
   cancelAnimationFrame(animation);
  };
-});
+};
 
-async function play() {
+async function play(){
  if(!media){
-  say('Upload MP3, MP4 or MOV first.');
+  message('Upload a media file first.');
   return;
  }
-
- try {
+ try{
   $('play').disabled=true;
-
-  // Called during the user's direct Play click.
   initAudio();
 
-  if(audioContext.state!=='running'){
-   await audioContext.resume();
-  }
+  // Start both operations directly from the Play interaction.
+  const resumePromise=audioContext.state==='running'
+   ?Promise.resolve():audioContext.resume();
+  const playPromise=media.play();
 
-  if(audioContext.state!=='running'){
-   throw new Error('AudioContext did not start');
-  }
-
-  await media.play();
+  await Promise.all([resumePromise,playPromise]);
 
   $('status').textContent='PLAYING';
-  say('Media is playing.');
+  message('Media is playing.');
   render();
-
  }catch(err){
   console.error(err);
   $('status').textContent='ERROR';
-  say('Play error: '+err.message);
+  message('Playback error: '+err.message);
  }finally{
   $('play').disabled=false;
  }
 }
 
-function pause() {
+function pause(){
  if(media)media.pause();
  $('status').textContent='PAUSED';
  cancelAnimationFrame(animation);
 }
 
-function stop() {
+function stop(){
  if(media){
   media.pause();
   try{media.currentTime=0}catch(e){}
@@ -293,7 +401,7 @@ $('restart').onclick=()=>{
  play();
 };
 
-function updateTime() {
+function updateTime(){
  if(!media)return;
  $('current').textContent=fmt(media.currentTime);
  if(media.duration>0){
@@ -301,13 +409,13 @@ function updateTime() {
  }
 }
 
-$('seek').addEventListener('input',()=>{
- if(media && Number.isFinite(media.duration)){
+$('seek').oninput=()=>{
+ if(media&&Number.isFinite(media.duration)){
   media.currentTime=Number($('seek').value)/1000*media.duration;
  }
-});
+};
 
-function imageFile(file,callback) {
+function loadImage(file,callback){
  if(!file)return;
  const url=URL.createObjectURL(file);
  const img=new Image();
@@ -320,24 +428,23 @@ function imageFile(file,callback) {
  img.src=url;
 }
 
-$('backgroundFile').onchange=e=>
- imageFile(e.target.files[0],img=>background=img);
-$('logoFile').onchange=e=>
- imageFile(e.target.files[0],img=>logo=img);
+$('logoFile').onchange=e=>loadImage(e.target.files[0],img=>logo=img);
+$('backgroundFile').onchange=e=>loadImage(e.target.files[0],img=>background=img);
 
-function draw() {
+function draw(){
  const w=canvas.width,h=canvas.height;
+ const cx=w/2,cy=h*.53;
+ const base=h*.78;
+
  ctx.clearRect(0,0,w,h);
 
  if(background){
   const scale=Math.max(w/background.width,h/background.height);
-  const iw=background.width*scale,ih=background.height*scale;
+  const iw=background.width*scale;
+  const ih=background.height*scale;
   ctx.drawImage(background,(w-iw)/2,(h-ih)/2,iw,ih);
  }else{
-  const g=ctx.createLinearGradient(0,0,w,h);
-  g.addColorStop(0,'#332719');
-  g.addColorStop(1,'#050505');
-  ctx.fillStyle=g;
+  ctx.fillStyle=config.backgroundColor;
   ctx.fillRect(0,0,w,h);
  }
 
@@ -345,59 +452,102 @@ function draw() {
  ctx.fillRect(0,0,w,h);
 
  const data=new Uint8Array(analyser?analyser.frequencyBinCount:1024);
- if(analyser) {
-  if(config.style==='wave')analyser.getByteTimeDomainData(data);
-  else analyser.getByteFrequencyData(data);
+
+ if(analyser){
+  if(config.style==='wave'||config.style==='dual'){
+   analyser.getByteTimeDomainData(data);
+  }else{
+   analyser.getByteFrequencyData(data);
+  }
  }
 
- const cx=w/2,cy=h*.53,base=h*.78;
  ctx.strokeStyle=config.color;
  ctx.fillStyle=config.color;
  ctx.lineWidth=config.thickness;
  ctx.shadowColor=config.color;
  ctx.shadowBlur=18;
 
- if(config.style==='wave'){
-  ctx.beginPath();
-  for(let i=0;i<data.length;i+=2){
-   const x=i/(data.length-1)*w;
-   const y=cy+(data[i]-128)*h*.0025*config.sensitivity;
-   if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
+ if(config.style==='wave'||config.style==='dual'){
+  const lines=config.style==='dual'?2:1;
+
+  for(let line=0;line<lines;line++){
+   ctx.beginPath();
+   for(let i=0;i<data.length;i+=2){
+    const x=i/(data.length-1)*w;
+    const dir=line===0?1:-1;
+    const y=cy+dir*(data[i]-128)*h*.0025*config.sensitivity;
+    if(i===0)ctx.moveTo(x,y);
+    else ctx.lineTo(x,y);
+   }
+   ctx.stroke();
   }
-  ctx.stroke();
- }else if(config.style==='circle'){
-  const radius=h*.19;
+ }
+ else if(['circle','radial','ring'].includes(config.style)){
+  const radius=config.style==='ring'?h*.25:h*.19;
+
   for(let i=0;i<config.count;i++){
    const v=data[Math.floor(i/config.count*data.length)]||0;
    const a=i/config.count*Math.PI*2;
    const len=v/255*h*.24*config.sensitivity;
+
    ctx.beginPath();
    ctx.moveTo(cx+Math.cos(a)*radius,cy+Math.sin(a)*radius);
    ctx.lineTo(cx+Math.cos(a)*(radius+len),cy+Math.sin(a)*(radius+len));
    ctx.stroke();
+
+   if(config.style==='radial'){
+    ctx.beginPath();
+    ctx.arc(cx,cy,radius+len,0,Math.PI*2);
+    ctx.globalAlpha=.12;
+    ctx.stroke();
+    ctx.globalAlpha=1;
+   }
   }
- }else{
-  const gap=2,wbar=w/config.count-gap;
+ }
+ else if(config.style==='particles'){
+  for(let i=0;i<config.count;i++){
+   const v=data[Math.floor(i/config.count*data.length)]||0;
+   const a=i/config.count*Math.PI*2;
+   const distance=h*.08+v/255*h*.32*config.sensitivity;
+   ctx.beginPath();
+   ctx.arc(cx+Math.cos(a)*distance,cy+Math.sin(a)*distance,2+v/255*7,0,Math.PI*2);
+   ctx.fill();
+  }
+ }
+ else{
+  const gap=2;
+  const bw=w/config.count-gap;
+
   for(let i=0;i<config.count;i++){
    const v=data[Math.floor(i/config.count*data.length)]||0;
    const bh=Math.max(3,v/255*h*.42*config.sensitivity);
    const x=i*w/config.count;
+
    if(config.style==='mirror'){
-    ctx.fillRect(x,cy-bh/2,wbar,bh);
+    ctx.fillRect(x,cy-bh/2,bw,bh);
    }else{
-    ctx.fillRect(x,base-bh,wbar,bh);
+    ctx.fillRect(x,base-bh,bw,bh);
+    if(config.style==='equalizer'){
+     ctx.fillRect(x,base-bh-10,bw,4);
+    }
    }
   }
  }
 
  ctx.shadowBlur=0;
 
+ // Logo can be positioned anywhere.
  if(logo){
   const size=config.logoSize;
   const rw=size*logo.width/logo.height;
-  ctx.drawImage(logo,(w-rw)/2,cy-size/2,rw,size);
+  ctx.save();
+  ctx.translate(config.logoX*w,config.logoY*h);
+  ctx.rotate(config.logoRotation*Math.PI/180);
+  ctx.drawImage(logo,-rw/2,-size/2,rw,size);
+  ctx.restore();
  }
 
+ // Text overlay
  ctx.textAlign='center';
  ctx.fillStyle=config.textColor;
  ctx.shadowColor='#000';
@@ -409,10 +559,10 @@ function draw() {
  ctx.shadowBlur=0;
 }
 
-function render() {
+function render(){
  cancelAnimationFrame(animation);
  function frame(){
-  if(!media || media.paused)return;
+  if(!media||media.paused)return;
   draw();
   updateTime();
   animation=requestAnimationFrame(frame);
@@ -420,50 +570,133 @@ function render() {
  frame();
 }
 
-function set(id,key,convert=v=>v){
- $(id).addEventListener('input',e=>{
-  config[key]=convert(e.target.value);
-  draw();
- });
+// Drag Logo on canvas
+function canvasPoint(e){
+ const r=canvas.getBoundingClientRect();
+ return {
+  x:(e.clientX-r.left)/r.width,
+  y:(e.clientY-r.top)/r.height
+ };
 }
 
-set('style','style');
-set('barCount','count',Number);
-set('sensitivity','sensitivity',Number);
-set('thickness','thickness',Number);
-set('darkness','darkness',v=>Number(v)/100);
-set('color','color');
-set('textColor','textColor');
-set('title','title');
-set('subtitle','subtitle');
-set('logoSize','logoSize',Number);
+canvas.addEventListener('pointerdown',e=>{
+ if(!logo)return;
+ const p=canvasPoint(e);
+ const dx=p.x*canvas.width-config.logoX*canvas.width;
+ const dy=p.y*canvas.height-config.logoY*canvas.height;
 
-$('barCount').oninput=()=>{
- config.count=Number($('barCount').value);
+ if(Math.hypot(dx,dy)<config.logoSize*2){
+  drag=true;
+  canvas.setPointerCapture(e.pointerId);
+ }
+});
+
+canvas.addEventListener('pointermove',e=>{
+ if(!drag)return;
+ const p=canvasPoint(e);
+ config.logoX=Math.max(0,Math.min(1,p.x));
+ config.logoY=Math.max(0,Math.min(1,p.y));
+
+ $('logoX').value=Math.round(config.logoX*100);
+ $('logoY').value=Math.round(config.logoY*100);
+ $('logoXValue').textContent=$('logoX').value+'%';
+ $('logoYValue').textContent=$('logoY').value+'%';
+ draw();
+});
+
+function endDrag(){drag=false}
+canvas.addEventListener('pointerup',endDrag);
+canvas.addEventListener('pointercancel',endDrag);
+
+$('logoX').oninput=e=>{
+ config.logoX=Number(e.target.value)/100;
+ $('logoXValue').textContent=e.target.value+'%';
+ draw();
+};
+
+$('logoY').oninput=e=>{
+ config.logoY=Number(e.target.value)/100;
+ $('logoYValue').textContent=e.target.value+'%';
+ draw();
+};
+
+$('logoRotation').oninput=e=>{
+ config.logoRotation=Number(e.target.value);
+ $('rotationValue').textContent=e.target.value+'°';
+ draw();
+};
+
+$('centerLogo').onclick=()=>{
+ config.logoX=.5;
+ config.logoY=.53;
+ config.logoRotation=0;
+ $('logoX').value=50;
+ $('logoY').value=53;
+ $('logoRotation').value=0;
+ $('logoXValue').textContent='50%';
+ $('logoYValue').textContent='53%';
+ $('rotationValue').textContent='0°';
+ draw();
+};
+
+// Controls
+$('style').onchange=e=>{config.style=e.target.value;draw()};
+$('barCount').oninput=e=>{
+ config.count=Number(e.target.value);
  $('barValue').textContent=config.count;
  draw();
 };
-$('sensitivity').oninput=()=>{
- config.sensitivity=Number($('sensitivity').value);
+$('sensitivity').oninput=e=>{
+ config.sensitivity=Number(e.target.value);
  $('sensValue').textContent=config.sensitivity;
  draw();
 };
-$('thickness').oninput=()=>{
- config.thickness=Number($('thickness').value);
+$('thickness').oninput=e=>{
+ config.thickness=Number(e.target.value);
  $('thickValue').textContent=config.thickness;
  draw();
 };
-$('darkness').oninput=()=>{
- config.darkness=Number($('darkness').value)/100;
- $('darkValue').textContent=$('darkness').value+'%';
- draw();
-};
-$('logoSize').oninput=()=>{
- config.logoSize=Number($('logoSize').value);
+$('logoSize').oninput=e=>{
+ config.logoSize=Number(e.target.value);
  $('logoValue').textContent=config.logoSize;
  draw();
 };
+$('darkness').oninput=e=>{
+ config.darkness=Number(e.target.value)/100;
+ $('darkValue').textContent=e.target.value+'%';
+ draw();
+};
+$('backgroundColor').oninput=e=>{
+ config.backgroundColor=e.target.value;
+ draw();
+};
+$('color').oninput=e=>{config.color=e.target.value;draw()};
+$('textColor').oninput=e=>{config.textColor=e.target.value;draw()};
+$('title').oninput=e=>{config.title=e.target.value;draw()};
+$('subtitle').oninput=e=>{config.subtitle=e.target.value;draw()};
 
+// Presets
+const presets={
+ gold:{style:'bars',color:'#d8b45a',backgroundColor:'#17100a'},
+ royal:{style:'circle',color:'#f1d58d',backgroundColor:'#100c18'},
+ neon:{style:'wave',color:'#00eaff',backgroundColor:'#030c18'},
+ mirror:{style:'mirror',color:'#d8b45a',backgroundColor:'#080808'},
+ radial:{style:'radial',color:'#ff702e',backgroundColor:'#160600'},
+ minimal:{style:'equalizer',color:'#ffffff',backgroundColor:'#090909'}
+};
+
+document.querySelectorAll('[data-preset]').forEach(button=>{
+ button.onclick=()=>{
+  const p=presets[button.dataset.preset];
+  Object.assign(config,p);
+  $('style').value=config.style;
+  $('color').value=config.color;
+  $('backgroundColor').value=config.backgroundColor;
+  draw();
+ };
+});
+
+// Canvas dimensions
 function resizeCanvas(){
  const q=$('quality').value;
  const a=$('aspect').value;
@@ -479,40 +712,41 @@ function resizeCanvas(){
   canvas.width=base;
   canvas.height=Math.round(base*9/16);
  }
+
  $('resolutionLabel').textContent=canvas.width+' × '+canvas.height;
  draw();
 }
-
 $('quality').onchange=resizeCanvas;
 $('aspect').onchange=resizeCanvas;
 
+// Export
 $('export').onclick=()=>{
- if(!media || media.paused){
-  $('exportMessage').textContent='Play your media first.';
+ if(!media||media.paused){
+  $('exportMessage').textContent='Play media before exporting.';
   return;
  }
- if(!canvas.captureStream || !window.MediaRecorder){
-  $('exportMessage').textContent='Recording is not supported in this Safari version.';
+ if(!canvas.captureStream||!window.MediaRecorder){
+  $('exportMessage').textContent='Recording is unsupported in this browser.';
   return;
  }
+
  try{
   resizeCanvas();
 
-  const stream=canvas.captureStream(30);
-  const mimeTypes=[
+  const types=[
    'video/mp4',
    'video/webm;codecs=vp9',
    'video/webm'
   ];
-  const mime=mimeTypes.find(t=>MediaRecorder.isTypeSupported(t));
+  const mime=types.find(t=>MediaRecorder.isTypeSupported(t));
+  if(!mime)throw new Error('No supported video codec.');
 
-  if(!mime)throw new Error('No supported recording format');
+  const stream=canvas.captureStream(30);
 
-  // Include media audio when supported.
-  if(audioContext){
-   const destination=audioContext.createMediaStreamDestination();
-   analyser.connect(destination);
-   destination.stream.getAudioTracks().forEach(t=>stream.addTrack(t));
+  if(audioContext&&analyser){
+   recordingDestination=audioContext.createMediaStreamDestination();
+   analyser.connect(recordingDestination);
+   recordingDestination.stream.getAudioTracks().forEach(t=>stream.addTrack(t));
   }
 
   chunks=[];
@@ -526,10 +760,11 @@ $('export').onclick=()=>{
   recorder.onstop=()=>{
    const blob=new Blob(chunks,{type:mime});
    const url=URL.createObjectURL(blob);
-   const link=document.createElement('a');
-   link.href=url;
-   link.download='cambo-visualizer.'+(mime.includes('mp4')?'mp4':'webm');
-   link.click();
+   const a=document.createElement('a');
+   a.href=url;
+   a.download='cambo-visualizer.'+(mime.includes('mp4')?'mp4':'webm');
+   a.click();
+
    setTimeout(()=>URL.revokeObjectURL(url),30000);
 
    if(recordingStream){
@@ -537,13 +772,12 @@ $('export').onclick=()=>{
     recordingStream=null;
    }
 
-   $('exportMessage').textContent='Export finished. Check Downloads.';
+   $('exportMessage').textContent='Export finished.';
    $('export').disabled=false;
    $('finish').disabled=true;
   };
 
   recorder.start(1000);
-  recording=true;
   $('export').disabled=true;
   $('finish').disabled=false;
   $('exportMessage').textContent='Recording in progress...';
@@ -555,11 +789,13 @@ $('export').onclick=()=>{
 };
 
 $('finish').onclick=()=>{
- if(recorder && recorder.state!=='inactive')recorder.stop();
- recording=false;
+ if(recorder&&recorder.state!=='inactive'){
+  recorder.stop();
+ }
 };
 
 draw();
+
 })();
 </script>
 </body>
